@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>空氣與燃燒互動實驗室</title>
+<meta name="claude:search" content="國小自然空氣與燃燒單元的互動模擬實驗網頁，分氧氣、二氧化碳、滅火原理三節。學生先預測再操作：蓋瓶子看蠟燭熄滅、用雙氧水和金針菇製造氧氣（瓶口朝上收集、蓋玻璃片；另有國中版紅蘿蔔排水集氣法）、線香復燃、醋加小蘇打製造二氧化碳（國小版瓶口朝上收集，另有國中版排水集氣法）、澄清石灰水變混濁、階梯蠟燭、燃燒三要素三角形、紙杯燒水與滅火情境闖關。粉藍底白色卡片，像一張實驗桌。">
+<style>
+:root{--bg1:#eef2f7;--bg2:#f8fafc;--navy:#1f3a5f;--navy2:#2f5d8a;--acc:#3b82c4;--gold:#e8a900;--gold2:#ffe7a0;--ink:#1b2a3a;--soft:#5b6b80;--line:#dbe3ec;--ok:#1f9d55;--bad:#d64545;--card:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:linear-gradient(180deg,var(--bg1),var(--bg2));color:var(--ink);font:clamp(15px,0.9vw + 7px,18px)/1.55 "PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;min-height:100vh;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px 14px 8px;max-width:1500px;margin:0 auto}
+.hd h1{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.15;color:var(--navy);font-weight:900;letter-spacing:.02em}
+.hd .sub{font-size:14px;color:var(--soft);font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}
+.tabs button{min-height:46px;padding:6px 16px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:17px;color:var(--navy)}
+.tabs button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:inset 0 -3px 0 var(--acc)}
+.ttl{display:flex;align-items:center;gap:12px}
+.tts{flex:none;width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--navy)}
+.tts svg{width:26px;height:26px}
+.tts.on{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+main{max-width:1500px;margin:0 auto;padding:0 14px 14px}
+.pane{display:none}.pane.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 3px rgba(31,58,95,.06),0 6px 18px rgba(31,58,95,.05)}
+/* intro */
+.intro .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.intro .card{padding:14px 18px}
+.intro h2{margin:0 0 8px;color:var(--navy);font-size:22px}
+.intro ul,.intro ol{margin:0;padding-left:1.3em}
+.intro li{margin:3px 0}
+.intro .lesson{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+.intro .lesson b{flex:none;background:var(--navy);color:#fff;border-radius:10px;padding:0 10px;font-size:16px}
+.big{min-height:54px;border-radius:14px;border:0;background:var(--navy);color:#fff;font-weight:900;font-size:20px;padding:8px 26px;box-shadow:inset 0 -3px 0 var(--acc)}
+/* lab */
+.lab.on{display:grid}
+.lab{grid-template-columns:minmax(0,1.72fr) minmax(330px,1fr);gap:14px;height:calc(100dvh - var(--hh,80px) - 14px);min-height:520px}
+.stage{position:relative;overflow:hidden;display:flex;flex-direction:column}
+.stage svg{display:block;width:100%;flex:1;min-height:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.zoombar{position:absolute;right:10px;top:10px;display:flex;gap:6px;z-index:2}
+.zoombar button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.92);font-weight:900;font-size:20px;color:var(--navy)}
+.zoombar button.wide{width:auto;padding:0 10px;font-size:15px}
+.side{overflow:auto;padding:14px 16px;-webkit-overflow-scrolling:touch}
+.exbar{flex-basis:100%;display:none;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;border-radius:14px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--navy);box-shadow:0 1px 3px rgba(31,58,95,.06)}
+.exbar.on{display:flex}
+.exbar .lbl{font-weight:900;color:var(--navy);font-size:17px;margin-right:4px}
+.exbar button{min-height:44px;padding:3px 14px;border-radius:10px;border:2px solid var(--line);background:#f6f8fb;font-weight:800;font-size:17px;color:var(--navy);display:flex;align-items:center;gap:6px}
+.exbar button .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#e3e9f1;font-size:14px;flex:none}
+.exbar button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.exbar button[aria-pressed=true] .n{background:var(--acc);color:#fff}
+.exbar button .ck{color:var(--ok);font-weight:900}
+.exbar button[aria-pressed=true] .ck{color:#9ff0bf}
+.subtabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.subtabs button{min-height:42px;padding:4px 12px;border-radius:10px;border:2px solid var(--line);background:#f6f8fb;font-weight:800;font-size:15px;color:var(--navy)}
+.subtabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.subtabs button .ck{color:var(--ok)}
+.side h2{margin:2px 0 8px;font-size:22px;color:var(--navy);line-height:1.3}
+.side h3{margin:14px 0 6px;font-size:18px;color:var(--navy)}
+.msg{border-radius:10px;padding:10px 14px;background:#f1f5fa;border-left:6px solid var(--navy);font-size:18px;min-height:60px}
+.msg.good{background:#e8f7ee;border-color:var(--ok)}
+.msg.bad{background:#fdecec;border-color:var(--bad)}
+.steps{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:3px}
+.steps li{display:flex;gap:8px;align-items:center;padding:4px 8px;border-radius:10px;color:var(--soft);font-size:16px}
+.steps li b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:13px}
+.steps li.now{background:#fff6d6;color:var(--ink);font-weight:800}
+.steps li.now b{background:var(--gold);border-color:var(--gold)}
+.steps li.done b{background:var(--ok);border-color:var(--ok);color:#fff}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tools button{min-height:62px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:15px;display:grid;justify-items:center;gap:0;padding:4px 2px;line-height:1.25}
+.tools button .ic{font-size:22px}
+.tools button[aria-pressed=true]{border-color:var(--acc);background:#e8f1fb}
+.tools button.need{animation:need 1.1s ease-in-out infinite}
+@keyframes need{50%{border-color:var(--gold);box-shadow:0 0 0 3px rgba(242,183,5,.35)}}
+.tools button:disabled{opacity:.45}
+.opts{display:grid;gap:6px}
+.opts button,.btn{min-height:48px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700;text-align:left;padding:6px 12px;font-size:17px}
+.btn{text-align:center;font-weight:800}
+.btn.pri{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.opts button.pick{border-color:var(--navy);background:#e9efff}
+.opts button.right{border-color:var(--ok);background:#e8f7ee}
+.opts button.wrong{border-color:var(--bad);background:#fdecec}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.row .btn{flex:1}
+.q{margin-top:10px;padding:10px;border-radius:12px;background:#f7faff;border:1px solid var(--line)}
+.q p{margin:0 0 6px;font-weight:800}
+.fb{margin-top:6px;border-radius:10px;padding:6px 10px;font-size:16px}
+.fb.good{background:#e8f7ee;color:#11603a}.fb.bad{background:#fdecec;color:#9b2525}
+table.rec{width:100%;border-collapse:collapse;font-size:16px;margin-top:4px}
+.rec th,.rec td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.rec th{background:#eef2f7;color:var(--navy)}
+.rec td.empty{color:#9aa6bf}
+.note{margin-top:12px;border-radius:12px;padding:10px 12px;background:#fff8e1;border:1px solid #f4dc8a;font-size:15.5px}
+.note b{color:#8a5a00}
+.concl{margin-top:10px;border-radius:12px;padding:10px 12px;background:#e8f7ee;border:1px solid #a7dcbc;font-size:17px}
+.uses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+.uses div{background:#f3f7ff;border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:15.5px}
+.uses div b{display:block;color:var(--navy)}
+.donut{display:flex;gap:12px;align-items:center;margin-top:6px}
+.donut svg{width:120px;height:120px;flex:none}
+.donut ul{margin:0;padding:0;list-style:none;font-size:16px}
+.donut i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.score{font-size:20px;font-weight:900;color:var(--navy)}
+.lb{font:700 17px "PingFang TC","Noto Sans TC",sans-serif;fill:#1d3b8f}
+.lbs{font:700 14px "PingFang TC","Noto Sans TC",sans-serif;fill:#4f5d7d}
+.lbw{font:800 16px "PingFang TC","Noto Sans TC",sans-serif;fill:#fff}
+.hint{animation:hint 1s ease-in-out infinite}
+@keyframes hint{50%{opacity:.25}}
+/* 平板直放：實驗桌在上、操作在下，仍在同一個畫面 */
+@media (orientation:portrait) and (min-width:600px){
+  .lab{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1.05fr);min-height:0}
+}
+/* 平板橫放但視窗較窄 */
+@media (orientation:landscape) and (max-width:1000px){
+  .lab{grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr)}
+  .tools button{min-height:56px}
+}
+/* 手機：上下排、整頁捲動 */
+@media (max-width:599px){
+  .lab{grid-template-columns:1fr;grid-template-rows:none;height:auto}
+  .stage svg{flex:none;height:auto;aspect-ratio:8/5}
+  .side{overflow:visible}
+  .intro .grid{grid-template-columns:1fr}
+  .tabs{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){.hint,.tools button.need{animation:none}}
+</style>
+</head>
+<body>
+<header class="hd" id="hd">
+  <div class="ttl"><div><h1>空氣與燃燒互動實驗室</h1><div class="sub">翰林五下 單元二「空氣與燃燒」</div></div><button class="tts" id="tts" aria-label="朗讀" title="朗讀"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>
+  <nav class="tabs" role="tablist" aria-label="課次">
+    <button role="tab" data-tab="intro">說明</button>
+    <button role="tab" data-tab="l1">第一節 氧氣與燃燒</button>
+    <button role="tab" data-tab="l2">第二節 二氧化碳與滅火</button>
+    <button role="tab" data-tab="l3">第三節 燃燒與滅火</button>
+  </nav>
+  <nav class="exbar" id="exbar" aria-label="這一節的實驗"></nav>
+</header>
+<main>
+<section class="pane intro" id="p-intro">
+  <div class="grid">
+    <div class="card">
+      <h2>這個網頁可以做什麼？</h2>
+      <p style="margin:0 0 8px">三節課的實驗都可以在這裡先模擬一次：先預測，再動手驗證，記錄表會自動填好。</p>
+      <div class="lesson"><b>第一節</b><span>氧氣與燃燒：燃燒需要空氣、製造氧氣、氧氣的特性</span></div>
+      <div class="lesson"><b>第二節</b><span>二氧化碳與滅火：檢驗燃燒後的氣體、製造二氧化碳、二氧化碳的特性</span></div>
+      <div class="lesson"><b>第三節</b><span>燃燒與滅火：燃燒三要素、紙杯燒水、滅火大作戰、火場求生闖關</span></div>
+    </div>
+    <div class="card">
+      <h2>燃燒三要素</h2>
+      <svg viewBox="0 0 300 150" style="width:100%;max-height:170px" aria-hidden="true">
+        <polygon points="150,12 40,138 260,138" fill="#fff8e6" stroke="none"/>
+        <line x1="150" y1="12" x2="40" y2="138" stroke="#f08a24" stroke-width="10" stroke-linecap="round"/>
+        <line x1="150" y1="12" x2="260" y2="138" stroke="#3b82f6" stroke-width="10" stroke-linecap="round"/>
+        <line x1="40" y1="138" x2="260" y2="138" stroke="#e0453a" stroke-width="10" stroke-linecap="round"/>
+        <text x="62" y="70" class="lbs" text-anchor="middle" style="fill:#c2610c">可燃物</text>
+        <text x="240" y="70" class="lbs" text-anchor="middle" style="fill:#1f5fcf">助燃物（氧氣）</text>
+        <text x="150" y="128" class="lbs" text-anchor="middle" style="fill:#b3261e">溫度達到燃點</text>
+        <path d="M150 104c14-10 12-26 2-40c2 12-6 16-9 10c-10 10-12 22 7 30z" fill="#ff9a1f"/>
+      </svg>
+      <p style="margin:4px 0 0">三樣都有才會燃燒。拿走其中一樣，火就會熄滅，這就是滅火的原理。</p>
+    </div>
+    <div class="card">
+      <h2>怎麼操作</h2>
+      <ol>
+        <li>上方選第一、二、三節，下面黃色那一排可以換這一節的實驗。</li>
+        <li>先回答「預測」，再開始做實驗。</li>
+        <li>在右邊「器材盒」點一樣器材，再點實驗桌上<b>發亮</b>的位置。</li>
+        <li>兩根手指可以放大實驗桌，右上角也有＋、－和還原。</li>
+        <li>按上方喇叭可以聽朗讀，再按一次會停止。</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h2>王老師小提醒：實驗安全</h2>
+      <ul>
+        <li>雙氧水用藥局賣的 3% 濃度，會刺激皮膚和眼睛，要戴護目鏡和手套。</li>
+        <li>點火由老師操作，或在老師旁邊進行。長頭髮要綁好，桌上不放紙張。</li>
+        <li>旁邊準備一條濕抹布。酒精燈要用燈蓋熄滅，不可以用嘴吹。</li>
+        <li>醋、小蘇打、石灰水都不能吃。石灰水碰到皮膚要用清水沖。</li>
+      </ul>
+    </div>
+  </div>
+  <div style="text-align:center;margin:16px 0 6px"><button class="big" data-go="l1">開始第一節</button></div>
+</section>
+<section class="pane lab" id="p-lab">
+  <div class="stage card">
+    <div class="zoombar"><button data-z="in" aria-label="放大">＋</button><button data-z="out" aria-label="縮小">－</button><button data-z="reset" class="wide">還原</button></div>
+    <svg id="sv" viewBox="0 0 800 500" aria-label="實驗桌">
+      <defs>
+        <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fafbfd"/><stop offset="1" stop-color="#e9eef4"/></linearGradient>
+        <linearGradient id="gTable" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2e8ef"/><stop offset="1" stop-color="#c3cdd9"/></linearGradient>
+        <linearGradient id="gTableF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8196"/><stop offset="1" stop-color="#55667a"/></linearGradient>
+        <linearGradient id="gGlass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9fcbee" stop-opacity=".55"/><stop offset=".14" stop-color="#ffffff" stop-opacity=".35"/><stop offset=".5" stop-color="#d6ecfb" stop-opacity=".14"/><stop offset=".86" stop-color="#b6d8f2" stop-opacity=".3"/><stop offset="1" stop-color="#86b7e3" stop-opacity=".55"/></linearGradient>
+        <linearGradient id="gCandle" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6dcc6"/><stop offset=".45" stop-color="#fffdf5"/><stop offset="1" stop-color="#d9ccb1"/></linearGradient>
+        <radialGradient id="gFlame" cx=".5" cy=".85" r=".8"><stop offset="0" stop-color="#fff7b8"/><stop offset=".4" stop-color="#ffd23f"/><stop offset=".78" stop-color="#ff8a1f"/><stop offset="1" stop-color="#ff5a1f"/></radialGradient>
+        <radialGradient id="gFlameB" cx=".5" cy=".85" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#fff59a"/><stop offset=".75" stop-color="#ffbb33"/><stop offset="1" stop-color="#ff7a1a"/></radialGradient>
+        <radialGradient id="gFlameBlue" cx=".5" cy=".85" r=".8"><stop offset="0" stop-color="#e8f4ff"/><stop offset=".5" stop-color="#6fb4ff"/><stop offset="1" stop-color="#2f6fe0"/></radialGradient>
+        <radialGradient id="gGlow"><stop offset="0" stop-color="#ffdd55" stop-opacity=".75"/><stop offset="1" stop-color="#ffdd55" stop-opacity="0"/></radialGradient>
+        <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd0f5" stop-opacity=".6"/><stop offset="1" stop-color="#4b9fdc" stop-opacity=".7"/></linearGradient>
+        <linearGradient id="gMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d97a4"/><stop offset=".45" stop-color="#eef2f6"/><stop offset="1" stop-color="#7f8a97"/></linearGradient>
+        <linearGradient id="gWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c0803f"/><stop offset="1" stop-color="#7f4b22"/></linearGradient>
+        <linearGradient id="gRubber" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a3328"/><stop offset=".5" stop-color="#93594a"/><stop offset="1" stop-color="#4d2a20"/></linearGradient>
+        <linearGradient id="gCO2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa3c2" stop-opacity=".12"/><stop offset="1" stop-color="#7d93b8" stop-opacity=".45"/></linearGradient>
+        <linearGradient id="gSmoke" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b5563" stop-opacity=".85"/><stop offset="1" stop-color="#6b7280" stop-opacity=".2"/></linearGradient>
+        <linearGradient id="gPaper" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9e2d3"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#ddd3bf"/></linearGradient>
+      </defs>
+      <g id="scene"></g>
+    </svg>
+  </div>
+  <aside class="side card" id="side"></aside>
+</section>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const sv=$('#sv'),scene=$('#scene'),side=$('#side');
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const now=()=>performance.now()/1000;
+const r1=v=>Math.round(v*10)/10;
+const PRAISE=['你好棒！','答對了，你好棒！','太厲害了！','真聰明！'];
+const praise=()=>PRAISE[Math.floor(Math.random()*PRAISE.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+/* ---------- 共用繪圖 ---------- */
+function room(){return `<rect x="-400" y="-300" width="1600" height="1100" fill="url(#gWall)"/>
+<g opacity=".35" stroke="#cfe4f6" stroke-width="1">${Array.from({length:9},(_,i)=>`<line x1="${i*100}" y1="0" x2="${i*100}" y2="420"/>`).join('')}</g>
+<rect x="-400" y="420" width="1600" height="26" fill="url(#gTable)"/><rect x="-400" y="446" width="1600" height="400" fill="url(#gTableF)"/>
+<line x1="-400" y1="420" x2="1200" y2="420" stroke="#fff3dc" stroke-width="2"/>`}
+function flame(x,y,s,t,kind){
+  if(s<=0.03)return '';
+  const f=1+Math.sin(t*13+x)*0.07+Math.sin(t*21+x*1.7)*0.04;
+  const h=34*s*f,w=11*Math.min(s,1.4)*(1+Math.sin(t*9+x)*0.05);
+  const col=kind==='bright'?'url(#gFlameB)':kind==='blue'?'url(#gFlameBlue)':'url(#gFlame)';
+  const sway=Math.sin(t*7+x)*2*s;
+  return `<g><ellipse cx="${x}" cy="${y-h*0.45}" rx="${w*2.6}" ry="${h*0.95}" fill="url(#gGlow)" opacity="${0.55*Math.min(1,s)}"/>
+<path d="M${x+sway} ${y-h} C ${x+w} ${y-h*0.5}, ${x+w} ${y}, ${x} ${y+2} C ${x-w} ${y}, ${x-w} ${y-h*0.5}, ${x+sway} ${y-h}Z" fill="${col}"/>
+<path d="M${x+sway*0.5} ${y-h*0.55} C ${x+w*0.45} ${y-h*0.3}, ${x+w*0.4} ${y}, ${x} ${y+1} C ${x-w*0.4} ${y}, ${x-w*0.45} ${y-h*0.3}, ${x+sway*0.5} ${y-h*0.55}Z" fill="#fff8d0" opacity=".9"/></g>`}
+function smoke(x,y,t,a){if(a<=0)return '';let s='';for(let i=0;i<4;i++){const k=((t*0.55+i/4)%1);s+=`<circle cx="${x+Math.sin(k*6+i*2)*7}" cy="${y-k*60}" r="${3+k*9}" fill="#8b95a1" opacity="${(a*(1-k)*0.5).toFixed(2)}"/>`}return s}
+function candle(x,yb,h,fl,t,kind,smk){
+  const w=18;
+  return `<g><ellipse cx="${x}" cy="${yb}" rx="${w}" ry="4" fill="#000" opacity=".14"/>
+<rect x="${x-w/2}" y="${yb-h}" width="${w}" height="${h}" rx="3" fill="url(#gCandle)" stroke="#cfc2a6" stroke-width="1"/>
+<ellipse cx="${x}" cy="${yb-h}" rx="${w/2}" ry="3" fill="#fffaf0" stroke="#e5dac3"/>
+<path d="M${x} ${yb-h} q2 -4 0 -8" stroke="#2c2c2c" stroke-width="2" fill="none"/>
+${flame(x,yb-h-6,fl,t,kind)}${smk?smoke(x,yb-h-10,t,smk):''}</g>`}
+function jarInv(x,yb,w,h,o={}){ // 開口朝下的玻璃瓶
+  const l=x-w/2,top=yb-h;
+  let water='';
+  if(o.water!=null){const wy=top+8+(h-8)*(1-o.water);water=`<rect x="${l+3}" y="${wy}" width="${w-6}" height="${yb-wy}" fill="url(#gWater)"/>`}
+  return `<g ${o.hit?`data-hit="${o.hit}"`:''}>${o.hit?`<rect x="${l-20}" y="${top-30}" width="${w+40}" height="${h+50}" fill="transparent"/>`:''}
+${water}<path d="M${l} ${yb} V${top+16} Q${l} ${top} ${l+16} ${top} H${l+w-16} Q${l+w} ${top} ${l+w} ${top+16} V${yb}" fill="url(#gGlass)" stroke="#7fadd6" stroke-width="2.5"/>
+<rect x="${l+8}" y="${top+14}" width="7" height="${Math.max(0,h-30)}" rx="3.5" fill="#fff" opacity=".6"/>
+<ellipse cx="${x}" cy="${yb}" rx="${w/2}" ry="4" fill="none" stroke="#7fadd6" stroke-width="2"/>
+${o.fog?`<g fill="#ffffff" opacity="${o.fog}">${[0,1,2,3,4,5,6].map(i=>`<circle cx="${l+14+((i*37)%(w-28))}" cy="${top+18+((i*53)%(h*0.5))}" r="2.2"/>`).join('')}</g>`:''}
+${o.label?`<text x="${x}" y="${top-10}" class="lb" text-anchor="middle">${o.label}</text>`:''}
+${o.hint?`<rect x="${l-8}" y="${top-8}" width="${w+16}" height="${h+16}" rx="18" fill="none" stroke="#f2b705" stroke-width="5" stroke-dasharray="10 8" class="hint"/>`:''}</g>`}
+function gasJar(x,yb,w,h,o={}){ // 正放集氣瓶
+  const l=x-w/2,top=yb-h;
+  let inner='';
+  if(o.gasTint)inner+=`<rect x="${l+3}" y="${top+4}" width="${w-6}" height="${h-8}" rx="6" fill="${o.gasTint}"/>`;
+  if(o.liq){const lh=o.liq.h||22;inner+=`<rect x="${l+3}" y="${yb-4-lh}" width="${w-6}" height="${lh}" rx="4" fill="${o.liq.c}"/><ellipse cx="${x}" cy="${yb-4-lh}" rx="${w/2-3}" ry="3" fill="${o.liq.c}" opacity=".9"/>`}
+  const plate=o.plate===false?'':`<rect x="${l-8+(o.plateOff||0)}" y="${top-6}" width="${w+16}" height="6" rx="2" fill="#cfe9fb" stroke="#7fadd6" stroke-width="1.5" opacity=".95"/>`;
+  return `<g ${o.hit?`data-hit="${o.hit}"`:''} ${o.tf?`transform="${o.tf}"`:''}>${o.hit?`<rect x="${l-22}" y="${top-40}" width="${w+44}" height="${h+50}" fill="transparent"/>`:''}
+<ellipse cx="${x}" cy="${yb}" rx="${w/2+4}" ry="5" fill="#000" opacity=".12"/>${inner}
+<path d="M${l} ${top} V${yb-10} Q${l} ${yb} ${l+10} ${yb} H${l+w-10} Q${l+w} ${yb} ${l+w} ${yb-10} V${top}" fill="url(#gGlass)" stroke="#7fadd6" stroke-width="2.5"/>
+<ellipse cx="${x}" cy="${top}" rx="${w/2}" ry="4" fill="none" stroke="#7fadd6" stroke-width="2.5"/>
+<rect x="${l+7}" y="${top+10}" width="7" height="${h-24}" rx="3.5" fill="#fff" opacity=".6"/>${plate}
+${o.label?`<text x="${x}" y="${yb+28}" class="lb" text-anchor="middle">${o.label}</text>`:''}
+${o.hint?`<rect x="${l-12}" y="${top-14}" width="${w+24}" height="${h+22}" rx="16" fill="none" stroke="#f2b705" stroke-width="5" stroke-dasharray="10 8" class="hint"/>`:''}</g>`}
+function bubbles(x0,x1,yb,yt,t,n,rate,big){let s='';for(let i=0;i<n;i++){const p=((t*rate+i*0.618)%1);const x=x0+((i*41)%Math.max(1,(x1-x0)))+Math.sin(t*3+i)*2;const y=yb-p*(yb-yt);s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(big?3:1.8)+(i%3)*(big?1.4:0.8)}" fill="#fff" fill-opacity=".55" stroke="#ffffff" stroke-width="1"/>`}return s}
+function hintRing(x,y,rx,ry){return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry||rx}" fill="rgba(242,183,5,.12)" stroke="#f2b705" stroke-width="5" stroke-dasharray="10 8" class="hint"/>`}
+function incense(x,y,len,ang,st,t){ // st: ember | dim | flame | out
+  const a=ang*Math.PI/180,x2=x+Math.cos(a)*len,y2=y+Math.sin(a)*len;
+  let tip='';
+  if(st==='ember')tip=`<circle cx="${x2}" cy="${y2}" r="5" fill="#ff5a1f"/><circle cx="${x2}" cy="${y2}" r="9" fill="url(#gGlow)"/>`;
+  if(st==='dim')tip=`<circle cx="${x2}" cy="${y2}" r="4" fill="#b8481c" opacity="${0.6+0.3*Math.sin(t*5)}"/>`;
+  if(st==='flame')tip=`<circle cx="${x2}" cy="${y2}" r="6" fill="#ffd23f"/>${flame(x2,y2+2,1.1,t,'bright')}`;
+  if(st==='lit')tip=flame(x2,y2+2,0.75,t);
+  if(st==='out')tip=`<circle cx="${x2}" cy="${y2}" r="3.5" fill="#3a3a3a"/>${smoke(x2,y2-4,t,0.7)}`;
+  return `<g><line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="#7b4a2a" stroke-width="5" stroke-linecap="round"/><line x1="${x}" y1="${y}" x2="${x+Math.cos(a)*len*0.35}" y2="${y+Math.sin(a)*len*0.35}" stroke="#d8b48a" stroke-width="5" stroke-linecap="round"/>${tip}</g>`}
+function bottle(x,yb,label,color,o={}){ // 試劑瓶
+  return `<g ${o.hit?`data-hit="${o.hit}"`:''}>${o.hit?`<rect x="${x-46}" y="${yb-130}" width="92" height="150" fill="transparent"/>`:''}
+<ellipse cx="${x}" cy="${yb}" rx="34" ry="5" fill="#000" opacity=".12"/>
+<path d="M${x-30} ${yb} V${yb-70} Q${x-30} ${yb-84} ${x-14} ${yb-88} V${yb-104} H${x+14} V${yb-88} Q${x+30} ${yb-84} ${x+30} ${yb-70} V${yb}Z" fill="${color}" stroke="#6e8fb0" stroke-width="2"/>
+<rect x="${x-16}" y="${yb-114}" width="32" height="14" rx="3" fill="#2f4f86"/>
+<rect x="${x-24}" y="${yb-62}" width="48" height="36" rx="4" fill="#fff" stroke="#c9d6e8"/>
+<text x="${x}" y="${yb-38}" text-anchor="middle" class="lbs" style="font-size:${label.length>4?10:12}px">${label}</text>
+${o.hint?hintRing(x,yb-55,48,70):''}</g>`}
+
+/* ---------- 共用面板元件 ---------- */
+function stepsHTML(list,idx){return `<ol class="steps">${list.map((s,i)=>`<li class="${i<idx?'done':i===idx?'now':''}"><b>${i<idx?'✓':i+1}</b><span>${s}</span></li>`).join('')}</ol>`}
+function predHTML(st,q,opts){
+  return `<div class="q"><p>預測：${q}</p><div class="opts">${opts.map((o,i)=>`<button data-a="pred" data-v="${i}" class="${st.pred===i?'pick':''}">${o}</button>`).join('')}</div></div>`}
+function toolsHTML(list,sel,need){return `<h3>器材盒</h3><div class="tools">${list.map(t=>`<button data-a="tool" data-v="${t.id}" aria-pressed="${sel===t.id}" class="${need===t.id&&sel!==t.id?'need':''}" ${t.off?'disabled':''}><span class="ic">${t.ic}</span>${t.n}</button>`).join('')}</div>`}
+function recHTML(head,rows){return `<h3>記錄表（自動填寫）</h3><table class="rec"><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map((c,i)=>i===0?`<th>${c}</th>`:`<td class="${c?'':'empty'}">${c||'還沒做'}</td>`).join('')}</tr>`).join('')}</table>`}
+function quizHTML(st,qs,title){
+  st.qa=st.qa||{};
+  return `<h3>${title||'想一想'}</h3>`+qs.map((q,qi)=>{const a=st.qa[qi];
+    return `<div class="q"><p>${qi+1}. ${q.q}</p><div class="opts">${q.o.map((o,oi)=>{let c='';if(a){if(a.ok&&oi===q.a)c='right';else if(a.tried&&a.tried.includes(oi)&&oi!==q.a)c='wrong'}return `<button data-a="q" data-v="${qi}:${oi}" class="${c}">${o}</button>`}).join('')}</div>
+${a?(a.ok?`<div class="fb good">${a.pr} ${q.why}</div>`:`<div class="fb bad">再想想，加油！${q.hint||''}</div>`):''}</div>`}).join('')}
+function quizAnswer(st,qs,qi,oi){st.qa=st.qa||{};const a=st.qa[qi]||(st.qa[qi]={tried:[]});if(a.ok)return;a.tried.push(oi);if(oi===qs[qi].a){a.ok=true;a.pr=praise()}else a.ok=false;
+  const all=qs.every((q,i)=>st.qa[i]&&st.qa[i].ok);if(all&&!st.allDone){st.allDone=true;st.msg='想一想全部答對，你好棒！可以換下一個實驗了。';st.mk='good';markDone()}}
+function predFeedback(st,opts,ans){if(st.pred==null)return '';return st.pred===ans?`你的預測「${opts[st.pred]}」和結果一樣，你好棒！`:`你預測「${opts[st.pred]}」，結果是「${opts[ans]}」。沒關係，科學家也是先猜再用實驗檢查。`}
+
+/* ---------- 製造氣體（氧氣、二氧化碳共用） ---------- */
+function makeGasEx(cfg){
+  const FX=230,FY=420,JX=640,TX0=450,TX1=740,WL=330,UP=cfg.collect==='up',UJ=600;
+  return {
+    name:cfg.name,
+    reset(){return {step:0,pred:null,sel:null,t3:0,tc:0,pour:0,done:false,msg:cfg.start,mk:''}},
+    need(st){return [null,'solid','stopper','liquid','jar','plate',null][st.step]},
+    target(st){return [null,'flask','flask','funnel','outlet','cjar',null][st.step]},
+    tick(st,t){
+      if(st.step===3&&st.t3&&t-st.t3>3.2){st.step=4;say(cfg.airMsg,'');}
+      if(st.step===5&&!st.full&&st.tc&&t-st.tc>6){st.full=true;say(UP?'收集一段時間，集氣瓶裡裝滿'+cfg.gas+'了。在器材盒點「玻璃片」，再點集氣瓶，馬上把瓶口蓋好。':'集氣瓶裡的水都被推出來了，瓶子裡裝滿'+cfg.gas+'。在器材盒點「玻璃片」，再點集氣瓶，在水裡把瓶口蓋好再拿出來。','good')}
+    },
+    draw(st,t){
+      const need=this.target(st),hl=id=>need===id&&(st.sel===this.need(st));
+      let s=room();
+      if(UP)return this.drawUp(st,t,s,hl);
+      // 水槽
+      s+=`<rect x="${TX0}" y="300" width="${TX1-TX0}" height="120" rx="8" fill="url(#gGlass)" stroke="#7fadd6" stroke-width="3"/>
+<rect x="${TX0+4}" y="${WL}" width="${TX1-TX0-8}" height="${416-WL}" rx="4" fill="url(#gWater)"/>
+<line x1="${TX0+4}" y1="${WL}" x2="${TX1-4}" y2="${WL}" stroke="#d9f1ff" stroke-width="2"/>
+<text x="${(TX0+TX1)/2}" y="470" class="lb" text-anchor="middle" style="fill:#fff">水槽</text>`;
+      // 錐形瓶
+      const lq=st.step>=4||st.step===3?clamp((t-(st.t3||t))/1.2,0,1):0;
+      const lh=lq*62;
+      const fp=`M${FX-13} ${FY-160} V${FY-112} L${FX-60} ${FY-14} Q${FX-63} ${FY} ${FX-48} ${FY} H${FX+48} Q${FX+63} ${FY} ${FX+60} ${FY-14} L${FX+13} ${FY-112} V${FY-160}`;
+      s+=`<clipPath id="cpF"><path d="${fp}Z"/></clipPath>
+<ellipse cx="${FX}" cy="${FY}" rx="66" ry="6" fill="#000" opacity=".13"/>
+<g clip-path="url(#cpF)">${lh>0?`<rect x="${FX-70}" y="${FY-lh}" width="140" height="${lh}" fill="${cfg.liqColor}"/>`:''}
+${st.step>=2?cfg.solidDraw(FX,FY,t,lq):''}
+${lq>0?bubbles(FX-46,FX+46,FY-6,FY-lh,t,cfg.big?26:16,cfg.big?1.3:0.8,cfg.big):''}
+${lq>0&&cfg.big?`<rect x="${FX-70}" y="${FY-lh-8-4*Math.sin(t*6)}" width="140" height="12" fill="#fff" opacity=".7" rx="6"/>`:''}</g>
+<path d="${fp}" fill="url(#gGlass)" stroke="#7fadd6" stroke-width="3"/>
+<ellipse cx="${FX}" cy="${FY-160}" rx="15" ry="4" fill="none" stroke="#7fadd6" stroke-width="2.5"/>
+<rect x="${FX-38}" y="${FY-86}" width="7" height="70" rx="3.5" fill="#fff" opacity=".55" transform="rotate(25 ${FX-34} ${FY-50})"/>
+<text x="${FX}" y="470" class="lb" text-anchor="middle" style="fill:#fff">錐形瓶</text>`;
+      if(st.step===1&&st.sel===null||st.step===2&&st.sel===null){}
+      if(st.step<=2)s+=`<g data-hit="flask"><rect x="${FX-80}" y="${FY-200}" width="160" height="210" fill="transparent"/>${hl('flask')?hintRing(FX,FY-(st.step===2?166:50),st.step===2?36:70,st.step===2?26:50):''}</g>`;
+      if(st.step===1)s+='';
+      // 橡皮塞、薊頭漏斗、導管
+      if(st.step>=3||(st.step===2&&false)){
+        s+=`<rect x="${FX-17}" y="${FY-176}" width="34" height="22" rx="4" fill="url(#gRubber)"/>`;
+        // 導管
+        const tube=`M${FX+7} ${FY-176} V190 H520 V404 H${JX-8} Q${JX} 404 ${JX} 396`;
+        s+=`<path d="${tube}" fill="none" stroke="#9cc8ea" stroke-width="9" stroke-linejoin="round" opacity=".9"/><path d="${tube}" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" opacity=".7"/>`;
+        // 薊頭漏斗
+        s+=`<path d="M${FX-7} 132 V${FY-18}" stroke="#9cc8ea" stroke-width="8" fill="none"/><path d="M${FX-7} 132 V${FY-18}" stroke="#fff" stroke-width="2" opacity=".7"/>
+<path d="M${FX-7} 132 q-22 -6 -24 -30 q0 -16 24 -16 q24 0 24 16 q-2 24 -24 30z" fill="url(#gGlass)" stroke="#7fadd6" stroke-width="2.5"/>
+<path d="M${FX-31} 92 L${FX-41} 70 H${FX+27} L${FX+17} 92" fill="url(#gGlass)" stroke="#7fadd6" stroke-width="2.5"/>
+<text x="${FX-60}" y="80" class="lbs" text-anchor="end">薊頭漏斗</text>`;
+        if(st.step===3&&t-st.t3<1.3){ // 倒液體
+          s+=`<g transform="translate(${FX+40} 20) rotate(-120)"><rect x="-16" y="-50" width="32" height="64" rx="6" fill="${cfg.liqColor}" stroke="#6e8fb0" stroke-width="2"/></g><path d="M${FX+20} 54 Q${FX} 70 ${FX-7} 92" stroke="${cfg.liqStroke}" stroke-width="5" fill="none"/>`;
+        }
+        if(hl('funnel'))s+=hintRing(FX-7,90,44,34);
+        s+=`<g data-hit="funnel"><rect x="${FX-60}" y="50" width="110" height="110" fill="transparent"/></g>`;
+        // 導管口氣泡
+        const gasOn=lq>0.4;
+        if(gasOn){
+          const jarOn=st.step>=5;
+          const topY=jarOn?(235+8+152*(clamp((t-st.tc)/6,0,1))):WL;
+          if(!st.moved)s+=bubbles(JX-6,JX+6,392,Math.min(topY,392),t,7,1.2,true);
+        }
+      }
+      // 集氣瓶
+      if(st.step>=5&&!st.moved){
+        const f=clamp((t-st.tc)/6,0,1);
+        s+=jarInv(JX,402,92,165,{water:1-f*0.92,hit:'cjar',hint:hl('cjar')});
+        if(f>0.05)s+=`<text x="${JX}" y="226" class="lbs" text-anchor="middle">瓶子上方是收集到的${cfg.gas}</text>`;
+      }
+      if(st.step===4){
+        s+=gasJar(JX+0,160,70,110,{plate:false,liq:{h:94,c:'rgba(110,190,240,.55)'},label:''});
+        s+=`<text x="${JX}" y="38" class="lbs" text-anchor="middle">集氣瓶先裝滿水</text>`;
+        s+=`<g data-hit="outlet"><rect x="${JX-70}" y="300" width="140" height="120" fill="transparent"/>${hl('outlet')?hintRing(JX,385,52,30):''}</g>`;
+      }
+      if(st.moved){
+        s+=gasJar(370,420,78,120,{gasTint:cfg.gasTint,label:'收集好的'+cfg.gas});
+        s+=`<text x="${JX}" y="285" class="lbs" text-anchor="middle">導管口還在冒氣泡</text>`;
+        if(lq>0.4)s+=bubbles(JX-6,JX+6,392,WL,t,5,1.1,true);
+      }
+      s+=`<text x="${FX+82}" y="${FY-50}" class="lbs">${st.step>=2?cfg.solid:''}</text>`;
+      if(st.step>=3&&lq>0)s+=`<text x="${FX+82}" y="${FY-28}" class="lbs">＋${cfg.liquid}</text>`;
+      return s;
+    },
+    drawUp(st,t,s,hl){
+      const lq=st.step>=4||st.step===3?clamp((t-(st.t3||t))/1.2,0,1):0;
+      const lh=lq*62;
+      const fp=`M${FX-13} ${FY-160} V${FY-112} L${FX-60} ${FY-14} Q${FX-63} ${FY} ${FX-48} ${FY} H${FX+48} Q${FX+63} ${FY} ${FX+60} ${FY-14} L${FX+13} ${FY-112} V${FY-160}`;
+      s+=`<clipPath id="cpF"><path d="${fp}Z"/></clipPath>
+<ellipse cx="${FX}" cy="${FY}" rx="66" ry="6" fill="#000" opacity=".13"/>
+<g clip-path="url(#cpF)">${lh>0?`<rect x="${FX-70}" y="${FY-lh}" width="140" height="${lh}" fill="${cfg.liqColor}"/>`:''}
+${st.step>=2?cfg.solidDraw(FX,FY,t,lq):''}
+${lq>0?bubbles(FX-46,FX+46,FY-6,FY-lh,t,cfg.big?26:16,cfg.big?1.3:0.8,cfg.big):''}
+${lq>0&&cfg.big?`<rect x="${FX-70}" y="${FY-lh-8-4*Math.sin(t*6)}" width="140" height="12" fill="#fff" opacity=".7" rx="6"/>`:''}</g>
+<path d="${fp}" fill="url(#gGlass)" stroke="#7fadd6" stroke-width="3"/>
+<ellipse cx="${FX}" cy="${FY-160}" rx="15" ry="4" fill="none" stroke="#7fadd6" stroke-width="2.5"/>
+<rect x="${FX-38}" y="${FY-86}" width="7" height="70" rx="3.5" fill="#fff" opacity=".55" transform="rotate(25 ${FX-34} ${FY-50})"/>
+<text x="${FX}" y="470" class="lb" text-anchor="middle" style="fill:#fff">錐形瓶</text>`;
+      if(st.step<=2)s+=`<g data-hit="flask"><rect x="${FX-80}" y="${FY-200}" width="160" height="210" fill="transparent"/>${hl('flask')?hintRing(FX,FY-(st.step===2?166:50),st.step===2?36:70,st.step===2?26:50):''}</g>`;
+      const JW=120,JH=190,JB=420,JT=JB-JH;
+      // 集氣瓶（瓶口朝上）裡的氧氣，用淡藍色表示
+      const f=st.step>=5?clamp((t-st.tc)/6,0,1):0;
+      if(st.step>=5){
+        const gh=(JH-10)*f;
+        s+=`<ellipse cx="${UJ}" cy="${JB}" rx="${JW/2+4}" ry="5" fill="#000" opacity=".12"/>`;
+        if(gh>0)s+=`<rect x="${UJ-JW/2+4}" y="${JB-4-gh}" width="${JW-8}" height="${gh}" rx="6" fill="${cfg.upTint||'rgba(110,180,255,.30)'}"/>`;
+        s+=gasJar(UJ,JB,JW,JH,{plate:st.moved?undefined:false,hit:'cjar',hint:hl('cjar'),label:st.moved?'收集好的'+cfg.gas:''});
+        if(!st.moved&&f>0.05&&f<1){for(let i=0;i<3;i++){const p=((t*0.7+i/3)%1);s+=`<path d="M${UJ-30+i*30} ${JT-4-p*40} l-7 10 m7 -10 l7 10" stroke="#5b8fc9" stroke-width="3" fill="none" opacity="${1-p}"/>`}
+          s+=`<text x="${UJ+90}" y="${JT-20}" class="lbs">空氣被擠出瓶口</text>`}
+        if(f>0.05)s+=`<text x="${UJ+90}" y="${JB-40}" class="lbs">${cfg.upTintName||'淡藍色'}＝${cfg.gas}</text><text x="${UJ+90}" y="${JB-18}" class="lbs">（真的看不見）</text>`;
+      }
+      if(st.step>=3){
+        s+=`<rect x="${FX-17}" y="${FY-176}" width="34" height="22" rx="4" fill="url(#gRubber)"/>`;
+        const endY=st.moved?JT-40:(st.step>=5?JB-14:300);
+        const tube=`M${FX+7} ${FY-176} V190 H${UJ} V${endY}`;
+        s+=`<path d="${tube}" fill="none" stroke="#9cc8ea" stroke-width="9" stroke-linejoin="round" opacity=".9"/><path d="${tube}" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round" opacity=".7"/>`;
+        s+=`<path d="M${FX-7} 132 V${FY-18}" stroke="#9cc8ea" stroke-width="8" fill="none"/><path d="M${FX-7} 132 V${FY-18}" stroke="#fff" stroke-width="2" opacity=".7"/>
+<path d="M${FX-7} 132 q-22 -6 -24 -30 q0 -16 24 -16 q24 0 24 16 q-2 24 -24 30z" fill="url(#gGlass)" stroke="#7fadd6" stroke-width="2.5"/>
+<path d="M${FX-31} 92 L${FX-41} 70 H${FX+27} L${FX+17} 92" fill="url(#gGlass)" stroke="#7fadd6" stroke-width="2.5"/>
+<text x="${FX-60}" y="80" class="lbs" text-anchor="end">薊頭漏斗</text><text x="${UJ+14}" y="182" class="lbs">導管</text>`;
+        if(st.step===3&&t-st.t3<1.3){
+          s+=`<g transform="translate(${FX+40} 20) rotate(-120)"><rect x="-16" y="-50" width="32" height="64" rx="6" fill="${cfg.liqColor}" stroke="#6e8fb0" stroke-width="2"/></g><path d="M${FX+20} 54 Q${FX} 70 ${FX-7} 92" stroke="${cfg.liqStroke}" stroke-width="5" fill="none"/>`;
+        }
+        if(hl('funnel'))s+=hintRing(FX-7,90,44,34);
+        s+=`<g data-hit="funnel"><rect x="${FX-60}" y="50" width="110" height="110" fill="transparent"/></g>`;
+        if(st.step===4){
+          s+=`<text x="${UJ}" y="340" class="lbs" text-anchor="middle">集氣瓶要瓶口朝上放在這裡</text>`;
+          s+=`<g data-hit="outlet"><rect x="${UJ-80}" y="260" width="160" height="170" fill="transparent"/>${hl('outlet')?hintRing(UJ,370,70,60):''}</g>`;
+        }
+      }
+      s+=`<text x="${FX+82}" y="${FY-50}" class="lbs">${st.step>=2?cfg.solid:''}</text>`;
+      if(st.step>=3&&lq>0)s+=`<text x="${FX+82}" y="${FY-28}" class="lbs">＋${cfg.liquid}</text>`;
+      return s;
+    },
+    hit(st,id){
+      const want=this.target(st),tool=this.need(st);
+      if(st.step===0){say('先在右邊回答預測，再開始做實驗。','bad');return}
+      if(st.step>=6)return;
+      if(id!==want){say('這一步要點發亮的位置喔。','bad');return}
+      if(st.sel!==tool){say('先在器材盒點「'+cfg.toolName[tool]+'」，再點發亮的位置。','bad');return}
+      const t=now();st.sel=null;
+      if(st.step===1){st.step=2;say(cfg.solid+'放好了。接著點「橡皮塞組」，把裝好薊頭漏斗和導管的橡皮塞塞進瓶口。','good')}
+      else if(st.step===2){st.step=3;say('塞好了。薊頭漏斗的管子要伸到瓶底附近，加入液體後管口會在液面下，氣體才不會從漏斗跑掉。現在點「'+cfg.liquid+'」，倒進薊頭漏斗。','good')}
+      else if(st.step===3){st.t3=t;say(cfg.pourMsg,'good')}
+      else if(st.step===4){st.step=5;st.tc=t;say(UP?'集氣瓶瓶口朝上放好，導管伸到瓶底。'+cfg.gas+(cfg.heavier||'比空氣重一點')+'，會先沉在瓶底，再慢慢把瓶子裡的空氣往上擠出瓶口。':'集氣瓶裝滿水倒放在導管口上方。氣泡跑進瓶子，把水往下推出去，這叫做「排水集氣法」。','good')}
+      else if(st.step===5){if(!st.full){say(UP?'還沒收集滿，再等一下再蓋玻璃片。':'還沒收集滿，等瓶子裡的水都被推出去再蓋玻璃片。','bad');return}st.moved=true;st.step=6;st.done=true;say(cfg.doneMsg+' '+predFeedback(st,cfg.predO,0),'good')}
+      renderPanel();
+    },
+    tool(st,id){st.sel=id;const need=this.need(st);if(st.step===0){say('先回答預測喔。','bad');st.sel=null}else if(need&&id!==need){say(cfg.wrongTool[need]||'現在還用不到這個器材。','bad');st.sel=null}else if(st.sel)say('好，現在點實驗桌上發亮的位置。','');renderPanel()},
+    panel(st){
+      const tools=[{id:'solid',n:cfg.solid,ic:cfg.solidIc},{id:'stopper',n:'橡皮塞組',ic:'🧪'},{id:'liquid',n:cfg.liquid,ic:cfg.liqIc},{id:'jar',n:'集氣瓶',ic:'🫙'},{id:'plate',n:'玻璃片',ic:'▭'}];
+      const rec=recHTML(['觀察','結果'],[['錐形瓶裡',st.step>=4||st.t3?cfg.recA:''],UP?['集氣瓶',st.full?'瓶口朝上收集一段時間，看不出變化':'']:['集氣瓶的水',st.full?'慢慢被推出去，水位下降':''],['收集到的氣體',st.done?'無色、看不見'+(UP?'，蓋上玻璃片保存':''):'']]);
+      return (st.step===0?predHTML(st,cfg.predQ,cfg.predO):'')+
+        stepsHTML(cfg.steps,st.step===0?0:st.step-1)+
+        (st.step>=1&&st.step<6?toolsHTML(tools,st.sel,this.need(st)):'')+rec+
+        (st.done?`<div class="concl">${cfg.concl}</div>`+quizHTML(st,cfg.quiz):'')+
+        `<div class="note"><b>王老師小提醒：</b>${cfg.safety}</div>`;
+    },
+    pred(st,v){st.pred=v;if(st.step===0){st.step=1;say('預測好了！在器材盒點「'+cfg.solid+'」，再點錐形瓶。','')}renderPanel()},
+    quiz:cfg.quiz
+  };
+}
+
+/* ---------- 實驗內容 ---------- */
+const X={};
+const LESSON={l1:['o1','o2','o3'],l2:['c1','c2','c3'],l3:['f1','f2','f3','f4']};
+const SHORT={o1:'燃燒需要空氣',o2:'製造氧氣',o3:'氧氣的特性',c1:'檢驗燃燒後的氣體',c2:'製造二氧化碳',c3:'二氧化碳的特性',f1:'燃燒三要素',f2:'紙杯燒水',f3:'滅火大作戰',f4:'火場求生闖關'};
+
+/* 1-1 燃燒需要空氣 */
+X.o1={
+  name:'燃燒需要空氣嗎？',
+  predO:['沒有蓋瓶子的','蓋小瓶子的','蓋大瓶子的','三根一起熄滅'],
+  life:{B:6,C:17},
+  reset(){return {step:0,pred:null,cov:0,out:{},msg:'桌上有三根一樣的蠟燭。左邊不蓋，中間蓋小瓶子，右邊蓋大瓶子。先預測哪一根最先熄滅。',mk:''}},
+  fl(st,k,t){if(!st.cov)return 1;const el=t-st.cov,L=this.life[k];if(el>=L){if(!st.out[k]){st.out[k]=r1(L);this.check(st)}return 0}return el<L*0.45?1:Math.pow(1-(el-L*0.45)/(L*0.55),1.3)},
+  check(st){if(st.out.B&&!st.outMsgB){st.outMsgB=1;say('小瓶子裡的蠟燭熄滅了！大瓶子的還在燒，再看看。','')}if(st.out.B&&st.out.C&&st.step<2){st.step=2;say('大瓶子的蠟燭也熄滅了，沒蓋的那根還在燒。'+predFeedback(st,this.predO,1),'good');renderPanel()}},
+  draw(st,t){
+    let s=room();
+    const xs={A:170,B:400,C:630},cy=420,ch=70;
+    const drop=k=>{if(!st.cov)return 1;return 1-clamp((t-st.cov)/0.5,0,1)};
+    const fB=this.fl(st,'B',t),fC=this.fl(st,'C',t);
+    s+=candle(xs.A,cy,ch,1,t);
+    s+=candle(xs.B,cy,ch,fB,t,'',st.out.B?clamp(1-(t-st.cov-this.life.B)/3,0,1):0);
+    s+=candle(xs.C,cy,ch,fC,t,'',st.out.C?clamp(1-(t-st.cov-this.life.C)/3,0,1):0);
+    const dB=drop('B')*150,dC=drop('C')*140;
+    const fog=st.cov?clamp((t-st.cov-2)/6,0,0.8):0;
+    s+=jarInv(xs.B,cy-dB,100,140,{hit:'jar',hint:st.step===1,fog});
+    s+=jarInv(xs.C,cy-dC,160,230,{hit:'jar',hint:st.step===1,fog:fog*0.7});
+    s+=`<text x="${xs.A}" y="472" class="lbw" text-anchor="middle">不蓋瓶子</text><text x="${xs.B}" y="472" class="lbw" text-anchor="middle">小瓶子 250 mL</text><text x="${xs.C}" y="472" class="lbw" text-anchor="middle">大瓶子 1000 mL</text>`;
+    const lab=(k,y)=>{if(!st.cov)return '';const v=st.out[k]?`熄滅：${st.out[k]} 秒`:`${r1(t-st.cov).toFixed(1)} 秒`;return `<g><rect x="${xs[k]-62}" y="${y-22}" width="124" height="32" rx="10" fill="${st.out[k]?'#fdecec':'#fff'}" stroke="#c9d6e8"/><text x="${xs[k]}" y="${y}" class="lb" text-anchor="middle">${v}</text></g>`};
+    s+=lab('B',250-(st.cov?0:150))+lab('C',160-(st.cov?0:140));
+    if(st.step===1)s+=`<text x="400" y="40" class="lb" text-anchor="middle">點任一個瓶子，兩個瓶子會同時蓋上</text>`;
+    if(fog>0.1)s+=`<text x="400" y="${cy-150-24}" class="lbs" text-anchor="middle"></text>`;
+    return s;
+  },
+  hit(st,id){if(id!=='jar')return;if(st.step===0){say('先回答右邊的預測，再蓋瓶子。','bad');return}if(st.step===1){this.cover(st)}},
+  cover(st){st.cov=now();st.step=1.5;say('兩個瓶子同時蓋上了！同時蓋，比較才公平。看看哪一根先熄滅，計時器會自動記錄。','');renderPanel()},
+  act(st,a){if(a==='cover'&&st.step===1)this.cover(st)},
+  pred(st,v){st.pred=v;if(st.step===0)st.step=1;say('預測好了！點實驗桌上任一個瓶子，或按「同時蓋上」。','');renderPanel()},
+  quiz:[
+    {q:'為什麼蓋上瓶子的蠟燭會熄滅？',o:['瓶子裡的氧氣用完了','瓶子太熱了','蠟燭被瓶子壓到'],a:0,why:'燃燒需要氧氣，瓶子裡的氧氣用完，火就熄了。',hint:'想想瓶子把什麼擋在外面了？'},
+    {q:'為什麼大瓶子裡的蠟燭燒得比較久？',o:['大瓶子比較涼','大瓶子裡的空氣（氧氣）比較多','大瓶子比較重'],a:1,why:'大瓶子裝的空氣多，裡面的氧氣也比較多，可以燒比較久。',hint:'大瓶子裡面裝的東西比較多。'},
+    {q:'空氣中含量最多的氣體是什麼？',o:['氧氣','二氧化碳','氮氣'],a:2,why:'氮氣大約占 78%，氧氣大約占 21%。',hint:'看看上面的圓餅圖。'}
+  ],
+  panel(st){
+    const done=st.step>=2;
+    return (st.step===0||st.pred!=null?predHTML(st,'哪一根蠟燭最先熄滅？',this.predO):'')+
+      stepsHTML(['預測哪一根最先熄滅','同時蓋上兩個瓶子','觀察並記錄熄滅時間'],st.step===0?0:st.step===1?1:done?3:2)+
+      (st.step===1?`<div class="row"><button class="btn pri" data-a="act" data-v="cover">同時蓋上兩個瓶子</button></div>`:'')+
+      recHTML(['蠟燭','結果'],[['不蓋瓶子',st.cov?'一直燃燒':''],['小瓶子',st.out.B?`約 ${st.out.B} 秒熄滅`:''],['大瓶子',st.out.C?`約 ${st.out.C} 秒熄滅`:'']])+
+      (done?`<div class="concl">燃燒需要空氣。空氣中幫助燃燒的是<b>氧氣</b>。瓶子越大，裡面的氧氣越多，蠟燭燒得越久。瓶壁出現小水珠，是蠟燭燃燒時產生的水。</div>
+<h3>空氣的組成</h3><div class="donut"><svg viewBox="0 0 42 42"><circle cx="21" cy="21" r="15.9" fill="none" stroke="#9db7e8" stroke-width="7"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#3b82f6" stroke-width="7" stroke-dasharray="21 79" stroke-dashoffset="25"/><circle cx="21" cy="21" r="15.9" fill="none" stroke="#f2b705" stroke-width="7" stroke-dasharray="1.2 98.8" stroke-dashoffset="4"/></svg><ul><li><i style="background:#9db7e8"></i>氮氣 約 78%</li><li><i style="background:#3b82f6"></i>氧氣 約 21%</li><li><i style="background:#f2b705"></i>其他 約 1%（二氧化碳、氬氣、水氣等）</li></ul></div>`+quizHTML(st,this.quiz):'')+
+      `<div class="note"><b>王老師小提醒：</b>模擬的秒數只是示範，真實實驗的時間會因瓶子和蠟燭不同而改變。實驗時用打火機或火柴點火，要有老師在旁邊。</div>`;
+  }
+};
+
+/* 1-2 製造氧氣：國中版（紅蘿蔔、排水集氣法） */
+const O2JH=makeGasEx({
+  name:'製造氧氣（國中版）',gas:'氧氣',solid:'紅蘿蔔丁',solidIc:'🥕',liquid:'雙氧水',liqIc:'🧴',
+  liqColor:'rgba(225,240,255,.8)',liqStroke:'rgba(190,220,250,.9)',gasTint:'rgba(200,235,255,.15)',
+  toolName:{solid:'紅蘿蔔丁',stopper:'橡皮塞組',liquid:'雙氧水',jar:'集氣瓶',plate:'玻璃片'},
+  wrongTool:{solid:'先放紅蘿蔔丁進錐形瓶，雙氧水最後才倒。',stopper:'紅蘿蔔放好後，要先塞上橡皮塞組，不然氣體會從瓶口跑掉。',liquid:'裝置都裝好了，現在要倒雙氧水。',jar:'現在先等一下，剛冒出的氣泡是瓶子裡的空氣。等提示出現再放集氣瓶。',plate:'瓶子收集滿了，用玻璃片蓋住瓶口。'},
+  start:'用雙氧水和紅蘿蔔製造氧氣，再用排水集氣法收集。先預測看看。',
+  predQ:'把雙氧水倒在紅蘿蔔丁上，會發生什麼事？',predO:['冒出很多氣泡','紅蘿蔔變成白色','沒有任何變化'],
+  pourMsg:'雙氧水碰到紅蘿蔔，冒出很多小氣泡！剛開始從導管冒出來的，是錐形瓶裡原本的空氣，先讓它跑掉，不要收集。',
+  airMsg:'瓶子裡的空氣差不多跑完了。在器材盒點「集氣瓶」（已經裝滿水），再點水槽裡的導管口。',
+  doneMsg:'收集好一瓶氧氣了！蓋上玻璃片正放在桌上，下一個實驗會用到。',
+  recA:'紅蘿蔔周圍冒出很多小氣泡',
+  steps:['放紅蘿蔔丁進錐形瓶','塞上橡皮塞組（薊頭漏斗、導管）','倒入雙氧水','集氣瓶裝滿水，倒放在導管口','蓋上玻璃片，拿出來正放'],
+  solidDraw:(x,y,t,lq)=>{let s='';for(let i=0;i<9;i++){const cx=x-40+(i*11)%82,cy=y-8-(i%3)*7;s+=`<rect x="${cx}" y="${cy-6}" width="11" height="10" rx="2" fill="#f07c24" stroke="#c9580d" transform="rotate(${(i*37)%60-30} ${cx+5} ${cy})"/>`}return s},
+  concl:'雙氧水加上紅蘿蔔，會產生<b>氧氣</b>。氧氣不容易溶在水中，所以可以用<b>排水集氣法</b>收集。也可以用馬鈴薯、地瓜葉代替紅蘿蔔。',
+  safety:'雙氧水用藥局賣的 3% 濃度。會刺激皮膚和眼睛，要戴護目鏡和手套，碰到要馬上用清水沖。',
+  quiz:[
+    {q:'剛開始冒出來的氣泡，為什麼先不收集？',o:['那是錐形瓶裡原本的空氣','那是水蒸氣','那些氣泡太小了'],a:0,why:'一開始被推出來的是瓶子裡的空氣，等一下再收集，氧氣才會比較純。'},
+    {q:'為什麼可以用排水集氣法收集氧氣？',o:['氧氣比水重','氧氣不容易溶在水中','氧氣會和水變成雙氧水'],a:1,why:'氧氣不容易溶在水中，所以可以把水推出去，留在瓶子裡。'},
+    {q:'薊頭漏斗的管口為什麼要伸到液面下？',o:['比較好看','讓雙氧水變熱','不讓氣體從漏斗跑掉'],a:2,why:'管口在液面下，氣體就不會從漏斗跑出去，只會從導管出去。'}
+  ]
+});
+/* 1-2 製造氧氣：國小版（翰林：雙氧水＋金針菇，瓶口朝上收集，蓋玻璃片） */
+const O2EL=makeGasEx({
+  name:'製造氧氣',gas:'氧氣',collect:'up',solid:'金針菇',solidIc:'🍄',liquid:'雙氧水',liqIc:'🧴',
+  liqColor:'rgba(225,240,255,.8)',liqStroke:'rgba(190,220,250,.9)',gasTint:'rgba(200,235,255,.15)',
+  toolName:{solid:'金針菇',stopper:'橡皮塞組',liquid:'雙氧水',jar:'集氣瓶',plate:'玻璃片'},
+  wrongTool:{solid:'先放金針菇進錐形瓶，雙氧水最後才倒。',stopper:'金針菇放好後，要先塞上橡皮塞組，不然氣體會從瓶口跑掉。',liquid:'裝置都裝好了，現在要倒雙氧水。',jar:'現在先等一下，剛跑出來的是錐形瓶裡原本的空氣。等提示出現再放集氣瓶。',plate:'瓶子收集滿了，用玻璃片蓋住瓶口。'},
+  start:'用雙氧水和金針菇製造氧氣。集氣瓶瓶口朝上收集，收好再蓋上玻璃片。先預測看看。',
+  predQ:'把雙氧水倒在金針菇上，會發生什麼事？',predO:['冒出很多氣泡','金針菇變成黑色','沒有任何變化'],
+  pourMsg:'雙氧水碰到金針菇，冒出很多小氣泡！剛開始從導管跑出來的，是錐形瓶裡原本的空氣，先讓它跑掉，不要收集。',
+  airMsg:'瓶子裡的空氣差不多跑完了。在器材盒點「集氣瓶」，再點導管下方發亮的位置，把集氣瓶瓶口朝上放好。',
+  doneMsg:'收集好一瓶氧氣了！蓋著玻璃片放在桌上，下一個實驗會用到。',
+  recA:'金針菇周圍冒出很多小氣泡',
+  steps:['放金針菇進錐形瓶','塞上橡皮塞組（薊頭漏斗、導管）','倒入雙氧水','集氣瓶瓶口朝上，導管伸到瓶底','收集一段時間後，蓋上玻璃片'],
+  solidDraw:(x,y,t,lq)=>{let s='';for(let i=0;i<11;i++){const bx=x-34+i*6.5,h=30+(i%4)*5,ang=(i-5)*4;s+=`<g transform="rotate(${ang} ${bx} ${y-4})"><rect x="${bx-1.6}" y="${y-4-h}" width="3.2" height="${h}" rx="1.5" fill="#fbf4df" stroke="#d9c89a" stroke-width=".8"/><ellipse cx="${bx}" cy="${y-4-h}" rx="4.2" ry="3" fill="#f3e6bf" stroke="#cdb57a" stroke-width=".8"/></g>`}s+=`<rect x="${x-36}" y="${y-12}" width="72" height="9" rx="4" fill="#e9dcb3" stroke="#cdb57a"/>`;return s},
+  concl:'雙氧水加上金針菇，會產生<b>氧氣</b>。氧氣比空氣重一點，所以集氣瓶<b>瓶口朝上</b>、導管伸到瓶底收集。收集好要馬上<b>蓋上玻璃片</b>，氧氣才不會跑掉。也可以用紅蘿蔔、馬鈴薯代替金針菇。',
+  safety:'雙氧水用藥局賣的 3% 濃度。會刺激皮膚和眼睛，要戴護目鏡和手套，碰到要馬上用清水沖。氧氣只比空氣重一點點，收集好要馬上蓋玻璃片。',
+  quiz:[
+    {q:'剛開始跑出來的氣體，為什麼先不收集？',o:['那是錐形瓶裡原本的空氣','那是水蒸氣','那些氣體太少了'],a:0,why:'一開始被推出來的是瓶子裡的空氣，等一下再收集，氧氣才會比較純。'},
+    {q:'為什麼集氣瓶要瓶口朝上，收好還要馬上蓋玻璃片？',o:['氧氣比空氣輕很多','氧氣比空氣重一點，會留在瓶子裡，但不蓋會慢慢跑掉','玻璃片會產生氧氣'],a:1,why:'氧氣比空氣重一點，會沉在瓶子裡。因為只重一點點，不蓋玻璃片還是會慢慢跑掉。'},
+    {q:'金針菇在這個實驗裡有什麼作用？',o:['金針菇自己變成氧氣','讓雙氧水很快產生氧氣','讓氧氣變成藍色'],a:1,why:'金針菇會讓雙氧水很快分解，放出氧氣。'},
+    {q:'薊頭漏斗的管口為什麼要伸到液面下？',o:['比較好看','讓雙氧水變熱','不讓氣體從漏斗跑掉'],a:2,why:'管口在液面下，氣體就不會從漏斗跑出去，只會從導管出去。'}
+  ]
+});
+/* 國小版／國中版切換（預設國小版） */
+function makeVer(key,base,el,jh,elLabel,jhLabel){
+  const V={el,jh};let ver=store('air-ver-'+key)==='jh'?'jh':'el';const cur=()=>V[ver];
+  return {
+    get name(){return base+(ver==='el'?'（國小版）':'（國中版）')},
+    get quiz(){return cur().quiz},
+    reset(){const r=cur().reset();r.ver=ver;return r},
+    need(st){return cur().need(st)},target(st){return cur().target(st)},
+    tick(st,t){if(st.ver!==ver)Object.assign(st,this.reset());return cur().tick(st,t)},
+    draw(st,t){return cur().draw(st,t)},
+    hit(st,id){return cur().hit(st,id)},
+    tool(st,id){return cur().tool(st,id)},
+    pred(st,v){return cur().pred(st,v)},
+    act(st,v){if(v==='ver-el'||v==='ver-jh'){const nv=v.slice(4);if(nv!==ver){ver=nv;store('air-ver-'+key,nv);ST[key]=this.reset();resetZoom()}renderPanel()}},
+    panel(st){return `<div class="subtabs" style="align-items:center"><span style="font-weight:800">版本：</span><button data-a="act" data-v="ver-el" aria-pressed="${ver==='el'}">${elLabel}</button><button data-a="act" data-v="ver-jh" aria-pressed="${ver==='jh'}">${jhLabel}</button></div>`+cur().panel(st)}
+  };
+}
+X.o2=makeVer('o2','製造氧氣',O2EL,O2JH,'國小版（金針菇，瓶口朝上）','國中版（排水集氣法）');
+
+/* 1-3 氧氣的特性 */
+X.o3={
+  name:'氧氣有什麼特性？',
+  predO:['燒得更旺，冒出火焰','馬上熄滅','沒有變化'],
+  reset(){return {step:0,pred:null,sel:null,color:0,smell:0,air:0,oxy:0,ins:null,tIns:0,msg:'左邊是一瓶空氣，右邊是剛剛收集的氧氣。先用眼睛看、用手搧聞，再用有火星的線香試試看。',mk:''}},
+  draw(st,t){
+    let s=room();
+    const A=270,O=530;
+    const insA=st.ins==='air',insO=st.ins==='oxy',k=st.ins?clamp((t-st.tIns)/0.6,0,1):0;
+    s+=gasJar(A,420,96,150,{hit:'air',label:'空氣',plateOff:insA?60:0,hint:st.sel==='stick'&&!st.air});
+    s+=gasJar(O,420,96,150,{hit:'oxy',label:'氧氣',gasTint:'rgba(200,235,255,.15)',plateOff:insO?60:0,hint:st.sel==='stick'&&st.pred!=null&&!st.oxy||(st.step===0&&false)});
+    // 線香
+    let ist='ember';
+    if(st.ins){const jx=st.ins==='air'?A:O;const x=710+(jx-710)*k,y=230+(250-230)*k;
+      if(st.ins==='oxy'&&k>=1)ist='flame';else if(st.ins==='air'&&k>=1)ist='dim';
+      s+=incense(x-10,y-130*(1-k)-(k>=1?0:0),150,80+(1-k)*20,ist,t);
+    }else{
+      s+=`<g data-hit="stick"><rect x="660" y="180" width="110" height="250" fill="transparent"/><rect x="690" y="395" width="44" height="25" rx="5" fill="url(#gMetal)"/>${incense(712,395,150,-80,'ember',t)}${st.sel!=='stick'&&st.step>=2&&(!st.air||!st.oxy)?hintRing(712,320,40,90):''}</g><text x="712" y="472" class="lbw" text-anchor="middle">有火星的線香</text>`;
+    }
+    if(st.smellAnim&&t-st.smellAnim<1.6){const w=Math.sin((t-st.smellAnim)*10)*14;s+=`<g transform="translate(${st.smellJar==='air'?A+70:O+70} ${250}) rotate(${w})"><path d="M0 0 q-10 -30 6 -36 q14 4 10 34z" fill="#ffd3b0" stroke="#d99b72" stroke-width="2"/></g><path d="M${st.smellJar==='air'?A+60:O+60} 268 q-18 -6 -34 0" stroke="#7fadd6" stroke-width="3" fill="none" stroke-dasharray="5 5"/>`}
+    return s;
+  },
+  hit(st,id){
+    if(id==='stick'){this.tool(st,'stick');return}
+    if(id!=='air'&&id!=='oxy')return;
+    if(st.sel==='look'||(!st.sel&&st.step===0)){this.look(st);return}
+    if(st.sel==='smell'){this.smell(st,id);return}
+    if(st.sel==='stick'){
+      if(st.step<2){say('先看顏色、聞氣味，再做線香實驗。','bad');return}
+      if(id==='oxy'&&st.pred==null){say('放進氧氣瓶之前，先在右邊預測會發生什麼事。','bad');return}
+      st.ins=id;st.tIns=now();st.sel=null;
+      if(id==='air'){st.air=1;say('線香放進空氣裡，火星沒有變旺，慢慢變暗。','')}
+      else{st.oxy=1;say('哇！線香放進氧氣裡，火星變得很亮，還冒出火焰！這叫做「復燃」。'+predFeedback(st,this.predO,0),'good')}
+      if(st.air&&st.oxy){st.step=3}
+      setTimeout(()=>{if(ST.o3===st){st.ins=null;renderPanel()}},2600);
+      renderPanel();return}
+    say('先在右邊點要做的事：看顏色、搧聞氣味，或拿線香。','bad');
+  },
+  look(st){st.color=1;if(st.step<1)st.step=1;say('兩瓶看起來都是透明的，氧氣和空氣一樣<b>沒有顏色</b>。接著點「搧聞氣味」。','good');st.sel=null;renderPanel()},
+  smell(st,id){st.smell=1;st.smellAnim=now();st.smellJar=id;if(st.step<2)st.step=2;st.sel=null;say('用手在瓶口輕輕搧，讓氣味飄到鼻子，這叫「搧聞法」。氧氣和空氣都<b>沒有氣味</b>。接著先預測，再拿線香。','good');renderPanel()},
+  tool(st,id){
+    if(id==='look'){this.look(st);return}
+    if(id==='smell'){if(!st.color){say('先看顏色喔。','bad');return}st.sel='smell';say('點一瓶氣體，用手搧聞。','');renderPanel();return}
+    if(id==='stick'){if(st.step<2){say('先看顏色、聞氣味，再做線香實驗。','bad');return}st.sel='stick';if(st.sel)say(st.pred==null?'先在右邊預測，再把線香放進氧氣瓶。也可以先放進空氣瓶比較。':'現在點空氣瓶或氧氣瓶，把線香放進去。','');renderPanel()}
+  },
+  pred(st,v){st.pred=v;say('預測好了！點「有火星的線香」，再點氧氣瓶。','');renderPanel()},
+  quiz:[
+    {q:'氧氣本身會燃燒嗎？',o:['會，氧氣自己會燒起來','不會，但能幫助其他東西燃燒','不會，而且會讓火熄滅'],a:1,why:'氧氣有「助燃性」，自己不會燃燒，但能讓東西燒得更旺。'},
+    {q:'下列哪一項是氧氣的用途？',o:['醫院給病人呼吸','做汽水的氣泡','裝進滅火器'],a:0,why:'氧氣可以幫助呼吸，醫院、潛水和登山都會用到。'}
+  ],
+  panel(st){
+    const tools=[{id:'look',n:'看顏色',ic:'👀'},{id:'smell',n:'搧聞氣味',ic:'✋'},{id:'stick',n:'有火星的線香',ic:'🪔'}];
+    const done=st.step>=3;
+    return stepsHTML(['看一看顏色','用搧聞法聞氣味','預測，再把線香放進兩瓶'],done?3:st.step)+
+      toolsHTML(tools,st.sel,st.step===0?'look':st.step===1?'smell':'stick')+
+      (st.step>=2?predHTML(st,'有火星的線香放進氧氣瓶，會怎樣？',this.predO):'')+
+      recHTML(['觀察','空氣','氧氣'],[['顏色',st.color?'無色':'',st.color?'無色':''],['氣味',st.smell?'無味':'',st.smell?'無味':''],['放入有火星的線香',st.air?'火星慢慢變暗':'',st.oxy?'變亮並冒出火焰':'']])+
+      (done?`<div class="concl">氧氣<b>無色、無味</b>，能<b>幫助燃燒</b>（助燃性），但氧氣本身不會燃燒。</div>
+<h3>氧氣的用途</h3><div class="uses"><div><b>醫療</b>病人呼吸用的氧氣瓶</div><div><b>潛水、登山</b>背氧氣瓶幫助呼吸</div><div><b>太空</b>太空人呼吸、火箭燃料燃燒</div><div><b>切割金屬</b>氧氣讓火焰溫度更高</div></div>`+quizHTML(st,this.quiz):'')+
+      `<div class="note"><b>王老師小提醒：</b>聞氣體一定用搧聞法，不可以把鼻子湊近瓶口直接聞。線香由老師點燃，用完泡水熄滅。</div>`;
+  }
+};
+
+/* 2-1 檢驗燃燒後的氣體 */
+X.c1={
+  name:'怎麼檢驗燃燒後的氣體？',
+  predO:['空氣那一瓶','燃燒過的那一瓶','兩瓶都會','兩瓶都不會'],
+  reset(){return {step:0,pred:null,sel:null,burnT:0,limeA:0,limeB:0,shakeT:0,msg:'兩個集氣瓶都裝空氣。先把點燃的蠟燭放進右邊那一瓶，等它燒完。',mk:''}},
+  draw(st,t){
+    let s=room();
+    const A=250,B=500;
+    const burning=st.burnT&&t-st.burnT<5,bk=st.burnT?clamp((t-st.burnT)/0.7,0,1):0;
+    const sh=st.shakeT&&t-st.shakeT<1.4?Math.sin((t-st.shakeT)*26)*6:0;
+    const milky=st.shakeT?clamp((t-st.shakeT-0.4)/1.2,0,1):0;
+    const limeC=a=>a?{h:26,c:'rgba(225,240,248,.75)'}:null;
+    s+=gasJar(A,420,100,160,{hit:'A',label:'空氣',liq:limeC(st.limeA),tf:sh?`rotate(${sh} ${A} 420)`:'',hint:st.sel==='lime'&&!st.limeA});
+    const liqB=st.limeB?{h:26,c:`rgba(${Math.round(225+25*milky)},${Math.round(240+5*milky)},${Math.round(248-8*milky)},${(0.75+0.22*milky).toFixed(2)})`}:null;
+    s+=gasJar(B,420,100,160,{hit:'B',label:'燃燒過的氣體',liq:liqB,tf:sh?`rotate(${-sh} ${B} 420)`:'',plateOff:st.burnT&&!st.limeB?0:0,hint:(st.step===0&&!st.burnT)||(st.sel==='lime'&&!st.limeB)});
+    if(st.limeB&&milky>0)s+=`<g transform="${sh?`rotate(${-sh} ${B} 420)`:''}">${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${B-40+i*11}" cy="${416-((i*7)%20)}" r="2.5" fill="#fff" opacity="${milky*0.9}"/>`).join('')}</g>`;
+    // 燃燒匙蠟燭
+    if(st.burnT&&!st.limeB){
+      const y=250+bk*120;const el=t-st.burnT;const fl=el<2.2?1:clamp(1-(el-2.2)/2.2,0,1);
+      s+=`<line x1="${B}" y1="${y-140}" x2="${B}" y2="${y-30}" stroke="url(#gMetal)" stroke-width="5"/><rect x="${B-40}" y="${y-144}" width="80" height="8" rx="3" fill="#cfe9fb" stroke="#7fadd6"/><path d="M${B-14} ${y-30} h28 q0 10 -14 10 q-14 0 -14 -10z" fill="url(#gMetal)"/>`+candle(B,y-30,22,fl,t,'',el>4.4?clamp(1-(el-4.4)/2,0,0.8):0);
+    }else if(!st.burnT){
+      s+=`<g data-hit="spoon"><rect x="610" y="170" width="130" height="260" fill="transparent"/><line x1="680" y1="250" x2="680" y2="370" stroke="url(#gMetal)" stroke-width="5"/><path d="M666 370 h28 q0 10 -14 10 q-14 0 -14 -10z" fill="url(#gMetal)"/>${candle(680,370,22,1,t)}<rect x="650" y="400" width="60" height="20" rx="4" fill="url(#gMetal)"/><line x1="680" y1="400" x2="680" y2="250" stroke="#9aa4b1" stroke-width="3"/>${hintRing(680,340,48,60)}</g><text x="680" y="472" class="lbw" text-anchor="middle">燃燒匙＋蠟燭</text>`;
+    }
+    if(st.burnT&&!burning||st.limeB){
+      s+=bottle(700,420,'澄清石灰水','rgba(225,240,248,.9)',{hit:'limebottle',hint:st.step===2&&st.sel!=='lime'&&(!st.limeA||!st.limeB)});
+      s+=`<text x="700" y="472" class="lbw" text-anchor="middle">澄清石灰水</text>`;
+    }
+    if(burning)s+=`<text x="${B}" y="40" class="lb" text-anchor="middle">蠟燭在瓶子裡燃燒……</text>`;
+    if(st.limeA&&st.limeB&&!st.shakeT)s+=`<text x="380" y="40" class="lb" text-anchor="middle">按右邊「蓋好搖一搖」</text>`;
+    return s;
+  },
+  hit(st,id){
+    if(id==='spoon'||(id==='B'&&!st.burnT)){if(st.burnT)return;st.burnT=now();say('把點燃的蠟燭放進右邊瓶子，蓋上玻璃片。看，火慢慢變小……','');setTimeout(()=>{if(ST.c1===st){st.step=1;say('蠟燭熄滅了。瓶子裡的氣體有改變嗎？先在右邊預測，再用澄清石灰水檢驗。','');renderPanel()}},5000);renderPanel();return}
+    if(id==='limebottle'){this.tool(st,'lime');return}
+    if((id==='A'||id==='B')&&st.sel==='lime'){
+      if(st.step<2){say('先在右邊預測喔。','bad');return}
+      if(id==='A')st.limeA=1;else st.limeB=1;
+      say(st.limeA&&st.limeB?'兩瓶都倒好石灰水了。按「蓋好搖一搖」。':'倒好一瓶了，另一瓶也倒一些。','');
+      if(st.limeA&&st.limeB)st.sel=null;renderPanel();return}
+    if(st.step===2)say('先在器材盒點「澄清石灰水」，再點集氣瓶。','bad');
+  },
+  tool(st,id){if(id==='lime'){if(st.step<2){say(st.step<1?'先讓蠟燭在瓶子裡燒完。':'先在右邊預測喔。','bad');return}st.sel='lime';if(st.sel)say('點集氣瓶，倒入少量澄清石灰水。兩瓶都要倒。','');renderPanel()}},
+  act(st,a){if(a==='shake'&&st.limeA&&st.limeB&&!st.shakeT){st.shakeT=now();setTimeout(()=>{if(ST.c1===st){st.step=3;say('燃燒過的那一瓶變成<b>白色混濁</b>，空氣那一瓶幾乎沒有變化。'+predFeedback(st,this.predO,1),'good');renderPanel()}},1700);renderPanel()}},
+  pred(st,v){st.pred=v;if(st.step===1)st.step=2;say('預測好了！在器材盒點「澄清石灰水」，倒進兩個瓶子。','');renderPanel()},
+  quiz:[
+    {q:'澄清石灰水變白色混濁，表示瓶子裡有什麼氣體？',o:['氧氣','二氧化碳','氮氣'],a:1,why:'二氧化碳會讓澄清石灰水變混濁，常用來檢驗二氧化碳。'},
+    {q:'蠟燭燃燒後，瓶子裡多了什麼？',o:['二氧化碳和水','更多氧氣','什麼都沒有改變'],a:0,why:'蠟燭燃燒會用掉氧氣，產生二氧化碳和水。'}
+  ],
+  panel(st){
+    const done=st.step>=3;
+    return stepsHTML(['點燃的蠟燭放進右邊瓶子','預測哪一瓶會變混濁','兩瓶都倒入澄清石灰水','蓋好搖一搖，觀察'],done?4:st.step===0?0:st.step===1?1:(st.limeA&&st.limeB)?3:2)+
+      (st.step>=1?predHTML(st,'倒入澄清石灰水搖一搖，哪一瓶會變混濁？',this.predO):'')+
+      (st.step>=2&&!done?toolsHTML([{id:'lime',n:'澄清石灰水',ic:'🧴'}],st.sel,(!st.limeA||!st.limeB)?'lime':null):'')+
+      (st.limeA&&st.limeB&&!st.shakeT?`<div class="row"><button class="btn pri" data-a="act" data-v="shake">蓋好搖一搖</button></div>`:'')+
+      recHTML(['集氣瓶','加入澄清石灰水搖一搖'],[['空氣',done?'幾乎沒有變化，仍然澄清':''],['燃燒過的氣體',done?'變成白色混濁':'']])+
+      (done?`<div class="concl">蠟燭燃燒後會產生<b>二氧化碳</b>，二氧化碳會讓<b>澄清石灰水變混濁</b>。我們呼出的氣體裡二氧化碳比較多，用吸管對石灰水吹氣，也會變混濁。</div>`+quizHTML(st,this.quiz):'')+
+      `<div class="note"><b>王老師小提醒：</b>澄清石灰水是鹼性的，不可以喝，碰到皮膚或眼睛要用大量清水沖洗。吹氣時只能吹，不可以吸。</div>`;
+  }
+};
+
+/* 2-2 製造二氧化碳 */
+/* 2-2 製造二氧化碳：國中版（排水集氣法） */
+const C2JH=makeGasEx({
+  name:'製造二氧化碳（國中版）',gas:'二氧化碳',solid:'小蘇打粉',solidIc:'🧂',liquid:'醋',liqIc:'🍶',big:true,
+  liqColor:'rgba(255,238,200,.85)',liqStroke:'rgba(230,200,140,.9)',gasTint:'rgba(150,170,200,.12)',
+  toolName:{solid:'小蘇打粉',stopper:'橡皮塞組',liquid:'醋',jar:'集氣瓶',plate:'玻璃片'},
+  wrongTool:{solid:'先放小蘇打粉進錐形瓶，醋最後才倒。',stopper:'小蘇打放好後，要先塞上橡皮塞組，不然氣體會從瓶口跑掉。',liquid:'裝置都裝好了，現在要倒醋。',jar:'先等一下，剛冒出的氣泡是瓶子裡的空氣。等提示出現再放集氣瓶。',plate:'瓶子收集滿了，用玻璃片蓋住瓶口。'},
+  start:'用小蘇打和醋製造二氧化碳，再把它收集起來。先預測看看。',
+  predQ:'把醋倒在小蘇打粉上，會發生什麼事？',predO:['冒出很多氣泡','變成一塊硬硬的石頭','沒有任何變化'],
+  pourMsg:'醋碰到小蘇打，嘶嘶嘶冒出好多泡泡！剛開始從導管冒出來的是錐形瓶裡原本的空氣，先不要收集。',
+  airMsg:'瓶子裡的空氣差不多跑完了。在器材盒點「集氣瓶」（已經裝滿水），再點水槽裡的導管口。',
+  doneMsg:'收集好一瓶二氧化碳了！二氧化碳比空氣重，蓋上玻璃片正放在桌上。',
+  recA:'小蘇打和醋起泡，冒出很多氣泡',
+  steps:['放小蘇打粉進錐形瓶','塞上橡皮塞組（薊頭漏斗、導管）','倒入醋','集氣瓶裝滿水，倒放在導管口','蓋上玻璃片，拿出來正放'],
+  solidDraw:(x,y,t,lq)=>lq>0.9?'':`<path d="M${x-44} ${y-2} Q${x} ${y-26+lq*18} ${x+44} ${y-2}Z" fill="#fbfbf6" stroke="#ddd8c8"/>`,
+  concl:'醋（醋酸）加上小蘇打，會產生<b>二氧化碳</b>。它只會溶在水裡一點點，而且溶得慢，所以可以用排水集氣法收集；二氧化碳比空氣重，也可以用<b>向上排空氣法</b>收集。',
+  safety:'醋和小蘇打雖然是廚房用品，實驗用過就不能吃。泡泡很多時不要把臉靠近瓶口。<br>二氧化碳會溶在水裡一點點（大約一杯水溶一杯二氧化碳），但溶得很慢。所以用排水集氣法收集時只會少一點點；它又比空氣重，所以瓶口朝上收集、蓋上玻璃片也可以。',
+  quiz:[
+    {q:'醋加小蘇打會產生什麼氣體？',o:['氧氣','二氧化碳','氮氣'],a:1,why:'醋和小蘇打作用，會產生二氧化碳。'},
+    {q:'收集好的二氧化碳要怎麼放？',o:['蓋上玻璃片，瓶口朝上正放','瓶口朝下倒放','不用蓋，直接放'],a:0,why:'二氧化碳比空氣重，瓶口朝上比較不會跑掉。'},
+    {q:'除了排水集氣法，還可以用哪種方法收集二氧化碳？',o:['向下排空氣法','用手抓住','向上排空氣法'],a:2,why:'二氧化碳比空氣重，導管伸到瓶底，二氧化碳會沉在下面，把空氣往上擠出去。'}
+  ]
+});
+
+/* 2-2 製造二氧化碳：國小版（瓶口朝上收集，蓋玻璃片） */
+const C2EL=makeGasEx({
+  name:'製造二氧化碳',gas:'二氧化碳',collect:'up',heavier:'比空氣重',upTint:'rgba(125,147,184,.38)',upTintName:'灰藍色',solid:'小蘇打粉',solidIc:'🧂',liquid:'醋',liqIc:'🍶',big:true,
+  liqColor:'rgba(255,238,200,.85)',liqStroke:'rgba(230,200,140,.9)',gasTint:'rgba(150,170,200,.12)',
+  toolName:{solid:'小蘇打粉',stopper:'橡皮塞組',liquid:'醋',jar:'集氣瓶',plate:'玻璃片'},
+  wrongTool:{solid:'先放小蘇打粉進錐形瓶，醋最後才倒。',stopper:'小蘇打放好後，要先塞上橡皮塞組，不然氣體會從瓶口跑掉。',liquid:'裝置都裝好了，現在要倒醋。',jar:'先等一下，剛跑出來的是錐形瓶裡原本的空氣。等提示出現再放集氣瓶。',plate:'瓶子收集滿了，用玻璃片蓋住瓶口。'},
+  start:'用小蘇打和醋製造二氧化碳。集氣瓶瓶口朝上收集，收好再蓋上玻璃片。先預測看看。',
+  predQ:'把醋倒在小蘇打粉上，會發生什麼事？',predO:['冒出很多氣泡','變成一塊硬硬的石頭','沒有任何變化'],
+  pourMsg:'醋碰到小蘇打，嘶嘶嘶冒出好多泡泡！剛開始從導管跑出來的是錐形瓶裡原本的空氣，先不要收集。',
+  airMsg:'瓶子裡的空氣差不多跑完了。在器材盒點「集氣瓶」，再點導管下方發亮的位置，把集氣瓶瓶口朝上放好。',
+  doneMsg:'收集好一瓶二氧化碳了！蓋著玻璃片、瓶口朝上放在桌上，下一個實驗會用到。',
+  recA:'小蘇打和醋起泡，冒出很多氣泡',
+  steps:['放小蘇打粉進錐形瓶','塞上橡皮塞組（薊頭漏斗、導管）','倒入醋','集氣瓶瓶口朝上，導管伸到瓶底','收集一段時間後，蓋上玻璃片'],
+  solidDraw:(x,y,t,lq)=>lq>0.9?'':`<path d="M${x-44} ${y-2} Q${x} ${y-26+lq*18} ${x+44} ${y-2}Z" fill="#fbfbf6" stroke="#ddd8c8"/>`,
+  concl:'醋（醋酸）加上小蘇打，會產生<b>二氧化碳</b>。二氧化碳<b>比空氣重</b>，所以集氣瓶<b>瓶口朝上</b>、導管伸到瓶底，二氧化碳會沉在瓶底，把空氣往上擠出去。收集好要<b>蓋上玻璃片</b>。',
+  safety:'醋和小蘇打雖然是廚房用品，實驗用過就不能吃。泡泡很多時不要把臉靠近瓶口。<br>二氧化碳會溶在水裡一點點（大約一杯水溶一杯二氧化碳），但溶得很慢。所以用排水集氣法收集時只會少一點點；它又比空氣重，所以瓶口朝上收集、蓋上玻璃片也可以。',
+  quiz:[
+    {q:'醋加小蘇打會產生什麼氣體？',o:['氧氣','二氧化碳','氮氣'],a:1,why:'醋和小蘇打作用，會產生二氧化碳。'},
+    {q:'為什麼集氣瓶要瓶口朝上，導管伸到瓶底？',o:['二氧化碳比空氣輕','二氧化碳比空氣重，會沉在瓶底','二氧化碳會溶在玻璃裡'],a:1,why:'二氧化碳比空氣重，會沉在瓶底，把瓶子裡的空氣往上擠出去。'},
+    {q:'收集好的二氧化碳要怎麼放？',o:['蓋上玻璃片，瓶口朝上正放','瓶口朝下倒放','不用蓋，直接放'],a:0,why:'二氧化碳比空氣重，瓶口朝上再蓋玻璃片，比較不會跑掉。'}
+  ]
+});
+X.c2=makeVer('c2','製造二氧化碳',C2EL,C2JH,'國小版（瓶口朝上）','國中版（排水集氣法）');
+
+/* 2-3 二氧化碳的特性 */
+X.c3={
+  name:'二氧化碳有什麼特性？',
+  predO:['最低的','中間的','最高的','三根同時'],
+  reset(){return {step:0,pred:null,sel:null,stick:0,lime:0,pourT:0,outs:{},msg:'桌上有兩瓶收集好的二氧化碳和一組階梯蠟燭。用器材盒的三樣東西，找出二氧化碳的特性。',mk:''}},
+  H:[40,95,150],
+  draw(st,t){
+    let s=room();
+    const J1=130,BX=470;
+    // 瓶1：線香、石灰水
+    const lime=st.lime?{h:24,c:'rgba(248,248,244,.95)'}:null;
+    s+=gasJar(J1,420,92,150,{hit:'j1',gasTint:'rgba(150,170,200,.12)',liq:lime,label:'二氧化碳①',plateOff:st.stickT&&t-st.stickT<2.6?60:0,hint:(st.sel==='stick'&&!st.stick)||(st.sel==='lime'&&!st.lime)});
+    if(st.stickT&&t-st.stickT<2.6){const k=clamp((t-st.stickT)/0.6,0,1);s+=incense(J1+80-80*k,140+100*k,140,95,k>=1?'out':'lit',t)}
+    // 燒杯與階梯蠟燭
+    const bw=230,bh=210,bl=BX-bw/2,bt=420-bh;
+    const lv=st.pourT?clamp((t-st.pourT-0.6)/6,0,1):0;
+    const gy=420-lv*(bh-12);
+    s+=`<rect x="${bl+3}" y="${gy}" width="${bw-6}" height="${420-gy}" fill="url(#gCO2)"/>`;
+    // 階梯
+    s+=`<rect x="${BX-80}" y="${420-this.H[0]+18}" width="160" height="${this.H[0]-18}" fill="#c9d3e0"/><rect x="${BX-25}" y="${420-this.H[1]+18}" width="105" height="${this.H[1]-18}" fill="#b6c2d3"/><rect x="${BX+30}" y="${420-this.H[2]+18}" width="50" height="${this.H[2]-18}" fill="#a3b1c6"/>`;
+    const cxs=[BX-55,BX,BX+55];
+    this.H.forEach((h,i)=>{const wick=420-h+18-36;let fl=1,smk=0;if(st.outs[i]!=null){fl=clamp(1-(t-st.outs[i])/0.4,0,1);smk=clamp(1-(t-st.outs[i])/2.5,0,0.8)}else if(gy<wick+4&&st.pourT){st.outs[i]=t;st.order=(st.order||[]).concat(i);if(st.order.length===3){setTimeout(()=>{if(ST.c3===st){st.step=Math.max(st.step,1);st.poured=1;say('蠟燭從最低的開始，一根一根熄滅了！'+predFeedback(st,this.predO,0),'good');this.chk(st);renderPanel()}},400)}}
+      s+=candle(cxs[i],420-h+18,36,fl,t,'',smk)});
+    s+=`<path d="M${bl} ${bt} V410 Q${bl} 420 ${bl+10} 420 H${bl+bw-10} Q${bl+bw} 420 ${bl+bw} 410 V${bt}" fill="url(#gGlass)" stroke="#7fadd6" stroke-width="3"/><rect x="${bl+8}" y="${bt+12}" width="8" height="${bh-30}" rx="4" fill="#fff" opacity=".55"/>`;
+    s+=`<g data-hit="beaker"><rect x="${bl-10}" y="${bt-60}" width="${bw+20}" height="${bh+60}" fill="transparent"/>${st.sel==='pour'&&!st.pourT?hintRing(BX,bt+20,bw/2+10,40):''}</g>`;
+    if(lv>0)s+=`<text x="400" y="36" class="lbs" text-anchor="middle">淡色只是示意：二氧化碳其實看不見</text>`;
+    // 瓶2：倒入
+    if(st.pourT){const k=clamp((t-st.pourT)/0.6,0,1);const px=690-(690-(bl+bw+50))*k,py=420-(420-(bt-100))*k;s+=gasJar(px,py,80,130,{plate:false,gasTint:'rgba(150,170,200,.18)',tf:`rotate(${-120*k} ${px} ${py})`});
+      if(k>=1&&t-st.pourT<5){for(let i=0;i<6;i++){const p=((t*0.8+i/6)%1);s+=`<circle cx="${bl+bw-40-p*50}" cy="${bt-30+p*90}" r="${5+p*7}" fill="#8fa3c2" opacity="${0.28*(1-p)}"/>`}}
+    }else s+=gasJar(690,420,80,130,{hit:'j2',gasTint:'rgba(150,170,200,.12)',label:'二氧化碳②',hint:st.sel==='pour'});
+    return s;
+  },
+  chk(st){if(st.stick&&st.lime&&st.poured&&st.step<2){st.step=2;say('三個實驗都做完了！看看記錄表，整理二氧化碳的特性。','good')}},
+  hit(st,id){
+    if(id==='j1'){
+      if(st.sel==='stick'){st.stick=1;st.stickT=now();st.sel=null;say('點燃的線香放進二氧化碳裡，火<b>馬上熄滅</b>了。二氧化碳不能幫助燃燒。','good');setTimeout(()=>{if(ST.c3===st){this.chk(st);renderPanel()}},2700);renderPanel();return}
+      if(st.sel==='lime'){st.lime=1;st.sel=null;say('倒入澄清石灰水搖一搖，變成<b>白色混濁</b>。這是二氧化碳的檢驗方法。','good');this.chk(st);renderPanel();return}
+    }
+    if(id==='j2'||id==='beaker'){
+      if(st.sel!=='pour'){say('先在器材盒點「倒進階梯蠟燭」。','bad');return}
+      if(st.pred==null){say('倒之前先在右邊預測哪一根先熄滅。','bad');return}
+      if(id==='j2'&&!st.pourT||id==='beaker'&&!st.pourT){st.pourT=now();st.sel=null;say('把二氧化碳慢慢倒進燒杯，像倒水一樣……','');renderPanel()}
+      return}
+    say('先在器材盒選一樣器材，再點實驗桌上的瓶子。','bad');
+  },
+  tool(st,id){
+    if(id==='pour'&&st.pourT){say('已經倒過了，按「重新做一次」可以再倒。','');return}
+    if(id==='stick'&&st.stick||id==='lime'&&st.lime){say('這個做過了，試試別的。','');return}
+    st.sel=id;
+    if(st.sel==='stick')say('點二氧化碳①，把點燃的線香放進去。','');
+    if(st.sel==='lime')say('點二氧化碳①，倒入澄清石灰水。','');
+    if(st.sel==='pour')say(st.pred==null?'先在右邊預測，再點二氧化碳②或燒杯。':'點二氧化碳②或燒杯，把二氧化碳倒進去。','');
+    renderPanel()},
+  pred(st,v){st.pred=v;say('預測好了！點「倒進階梯蠟燭」，再點燒杯。','');renderPanel()},
+  quiz:[
+    {q:'為什麼最低的蠟燭最先熄滅？',o:['最低的蠟燭最短','二氧化碳比空氣重，先沉到底部','燒杯底部比較熱'],a:1,why:'二氧化碳比空氣重，倒進去會先沉到底，再慢慢往上堆滿。'},
+    {q:'為什麼二氧化碳可以用來滅火？',o:['它會讓火變冷','它是液體','它不能幫助燃燒，又比空氣重，可以蓋住火、隔絕氧氣'],a:2,why:'二氧化碳不助燃、本身不燃燒、比空氣重，能把火和氧氣隔開。'}
+  ],
+  panel(st){
+    const tools=[{id:'stick',n:'點燃的線香',ic:'🔥'},{id:'lime',n:'澄清石灰水',ic:'🧴'},{id:'pour',n:'倒進階梯蠟燭',ic:'🕯️'}];
+    const done=st.step>=2;
+    return toolsHTML(tools,st.sel,!st.stick?'stick':!st.lime?'lime':!st.pourT?'pour':null)+
+      predHTML(st,'把二氧化碳倒進階梯蠟燭的燒杯，哪一根先熄滅？',this.predO)+
+      recHTML(['實驗','結果'],[['放入點燃的線香',st.stick?'火馬上熄滅':''],['加入澄清石灰水',st.lime?'變成白色混濁':''],['倒進階梯蠟燭',st.poured?'由低到高依序熄滅':'']])+
+      (done?`<div class="concl">二氧化碳<b>不能幫助燃燒</b>，本身也<b>不會燃燒</b>；它<b>比空氣重</b>，會讓<b>澄清石灰水變混濁</b>。</div>
+<h3>二氧化碳的用途</h3><div class="uses"><div><b>滅火器</b>隔絕氧氣，把火熄滅</div><div><b>汽水</b>喝起來有氣泡</div><div><b>乾冰</b>固體二氧化碳，可以冷藏</div><div><b>植物</b>行光合作用的原料</div></div>`+quizHTML(st,this.quiz):'')+
+      `<div class="note"><b>王老師小提醒：</b>二氧化碳無色無味，看不見也聞不到。在密閉空間裡二氧化碳太多會讓人不舒服，要保持通風。</div>`;
+  }
+};
+
+/* 3-1 燃燒三要素 */
+X.f1={
+  name:'燃燒三要素',
+  reset(){return {on:{fuel:1,oxy:1,heat:1},did:{},lastOff:0,msg:'三角形的三個邊就是燃燒的三個條件。點一個邊，把它拿走，看看火會怎樣。',mk:''}},
+  draw(st,t){
+    let s=room();
+    const T=[400,50],L=[150,400],Rr=[650,400];
+    const all=st.on.fuel&&st.on.oxy&&st.on.heat;
+    if(all&&st.lastOn==null)st.lastOn=-9;
+    const lvl=all?clamp((t-(st.lastOn||-9))/0.8,0,1):clamp(1-(t-st.lastOff)/0.8,0,1);
+    const side=(a,b,key,col,label,lx,ly,rot)=>{const on=st.on[key];return `<g data-hit="${key}"><line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="transparent" stroke-width="70"/>
+<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${on?col:'#c3ccd8'}" stroke-width="24" stroke-linecap="round" ${on?'':'stroke-dasharray="4 22"'}/>
+<g transform="translate(${lx} ${ly}) rotate(${rot})"><rect x="-96" y="-20" width="192" height="40" rx="20" fill="${on?col:'#eef1f5'}" stroke="#fff" stroke-width="3"/><text x="0" y="7" text-anchor="middle" class="${on?'lbw':'lbs'}" style="font-size:18px">${on?label:'（拿走了）'}</text></g></g>`};
+    s+=`<polygon points="${T} ${L} ${Rr}" fill="#fff8e6" opacity=".8"/>`;
+    s+=side(T,L,'fuel','#f08a24','可燃物',236,215,-55)+side(T,Rr,'oxy','#3b82f6','助燃物（氧氣）',564,215,55)+side(L,Rr,'heat','#e0453a','溫度達到燃點',400,400,0);
+    // 中間營火
+    const cx=400,cy=330;
+    if(st.on.fuel)s+=`<g><rect x="${cx-60}" y="${cy-8}" width="120" height="18" rx="9" fill="url(#gWood)" transform="rotate(12 ${cx} ${cy})"/><rect x="${cx-60}" y="${cy-8}" width="120" height="18" rx="9" fill="url(#gWood)" transform="rotate(-12 ${cx} ${cy})"/></g>`;
+    else s+=`<ellipse cx="${cx}" cy="${cy+8}" rx="40" ry="7" fill="#8a8f98"/><text x="${cx}" y="${cy+40}" class="lbs" text-anchor="middle">木柴被移走了</text>`;
+    if(lvl>0)s+=`<g>${flame(cx-18,cy-6,1.8*lvl,t)}${flame(cx+16,cy-4,1.6*lvl,t+1)}${flame(cx,cy-10,2.4*lvl,t+2)}</g>`;
+    if(!all&&lvl<=0.05&&st.on.fuel)s+=smoke(cx,cy-20,t,0.6);
+    if(!st.on.oxy)s+=`<path d="M${cx-90} ${cy+16} V${cy-80} Q${cx-90} ${cy-150} ${cx} ${cy-150} Q${cx+90} ${cy-150} ${cx+90} ${cy-80} V${cy+16}" fill="url(#gGlass)" stroke="#7fadd6" stroke-width="3"/><text x="${cx}" y="${cy-160}" class="lbs" text-anchor="middle">蓋住，隔絕氧氣</text>`;
+    if(!st.on.heat){for(let i=0;i<10;i++){const p=((t*1.4+i/10)%1);s+=`<path d="M${cx-50+i*11} ${cy-120+p*120} q4 8 0 12 q-4 -4 0 -12z" fill="#4ba3e8" opacity="${1-p*0.6}"/>`}s+=`<text x="${cx}" y="${cy-130}" class="lbs" text-anchor="middle">澆水降溫</text>`}
+    s+=`<text x="400" y="470" class="lbw" text-anchor="middle">${all?'三個條件都有：火在燃燒':'少了一個條件：火熄滅了'}</text>`;
+    return s;
+  },
+  hit(st,id){if(!(id in st.on))return;this.toggle(st,id)},
+  toggle(st,id){
+    const t=now();const wasAll=st.on.fuel&&st.on.oxy&&st.on.heat;
+    st.on[id]=st.on[id]?0:1;
+    const all=st.on.fuel&&st.on.oxy&&st.on.heat;
+    const name={fuel:'可燃物',oxy:'助燃物（氧氣）',heat:'溫度'}[id];
+    if(!st.on[id]){st.did[id]=1;if(wasAll)st.lastOff=t;
+      say({fuel:'把木柴移走，沒有可燃物，火就熄滅了。這是「移除可燃物」。',oxy:'用東西蓋住，空氣進不來，火就熄滅了。這是「隔絕氧氣」。',heat:'澆水讓溫度降到燃點以下，火就熄滅了。這是「降低溫度」。'}[id],'good')}
+    else{if(all){st.lastOn=t;say('三個條件都回來了，火又燒起來了！','')}else say(name+'回來了，但是還少一個條件，火還是燒不起來。','')}
+    if(st.did.fuel&&st.did.oxy&&st.did.heat&&!st.three){st.three=1}
+    renderPanel()},
+  act(st,a){if(a.startsWith('tg-'))this.toggle(st,a.slice(3))},
+  quiz:[
+    {q:'燃燒需要哪三個條件？',o:['可燃物、助燃物（氧氣）、溫度達到燃點','可燃物、水、風','氧氣、二氧化碳、氮氣'],a:0,why:'這三個條件叫做燃燒三要素。'},
+    {q:'要讓火熄滅，至少要拿走幾個條件？',o:['三個都要拿走','一個就夠了','兩個'],a:1,why:'只要少了任何一個條件，火就會熄滅。'}
+  ],
+  panel(st){
+    const b=(k,n,c)=>`<button class="btn" data-a="act" data-v="tg-${k}" style="border-color:${c};${st.on[k]?`background:${c};color:#fff`:''}">${st.on[k]?'拿走':'放回'}${n}</button>`;
+    return `<div class="row">${b('fuel','可燃物','#f08a24')}${b('oxy','氧氣','#3b82f6')}${b('heat','溫度','#e0453a')}</div>`+
+      recHTML(['拿走的條件','火會怎樣','滅火方法'],[['可燃物',st.did.fuel?'熄滅':'',st.did.fuel?'移除可燃物':''],['助燃物（氧氣）',st.did.oxy?'熄滅':'',st.did.oxy?'隔絕氧氣':''],['溫度',st.did.heat?'熄滅':'',st.did.heat?'降低溫度到燃點以下':'']])+
+      `<h3>認識三要素</h3><div class="uses"><div><b>可燃物</b>會燒的東西：木頭、紙、蠟燭、瓦斯、酒精</div><div><b>助燃物</b>幫助燃燒的氣體：氧氣</div><div><b>燃點</b>東西開始燃燒的最低溫度，每種東西不一樣</div><div><b>點火</b>火柴摩擦生熱，讓溫度達到燃點</div></div>`+
+      (st.three?quizHTML(st,this.quiz):`<div class="note">三個條件都拿走試一次，就會出現「想一想」。</div>`);
+  }
+};
+
+/* 3-2 紙杯燒水 */
+X.f2={
+  name:'紙杯燒水：溫度與燃點',
+  predO:['空紙杯','裝水的紙杯','兩個都會燒起來','兩個都不會'],
+  reset(){return {step:0,pred:null,t0:0,msg:'兩個一樣的紙杯放在火上加熱，一個是空的，一個裝了水。先預測哪一個會燒起來。',mk:''}},
+  temp(st,t,w){if(!st.t0)return 25;const e=t-st.t0;return w?Math.min(100,25+e*15):Math.min(330,25+e*38)},
+  draw(st,t){
+    let s=room();
+    const xs=[240,560];
+    [0,1].forEach(i=>{
+      const x=xs[i],w=i===1,T=this.temp(st,t,w);
+      const lit=!!st.t0,ign=!w&&T>=230;
+      if(ign&&!st.ign){st.ign=t;say('空紙杯的溫度到了燃點，紙杯燒起來了！','');}
+      const burnK=st.ign&&!w?clamp((t-st.ign)/3,0,1):0;
+      // 鐵架
+      s+=`<rect x="${x-70}" y="414" width="140" height="8" rx="3" fill="#6b7480"/><line x1="${x+60}" y1="414" x2="${x+60}" y2="200" stroke="url(#gMetal)" stroke-width="7"/><path d="M${x+60} 240 H${x+40}" stroke="#7f8a97" stroke-width="5"/><ellipse cx="${x}" cy="240" rx="42" ry="7" fill="none" stroke="#7f8a97" stroke-width="5"/>`;
+      // 酒精燈
+      s+=`<path d="M${x-34} 414 Q${x-40} 360 ${x} 352 Q${x+40} 360 ${x+34} 414Z" fill="url(#gGlass)" stroke="#7fadd6" stroke-width="2.5"/><path d="M${x-30} 412 Q${x-34} 384 ${x} 380 Q${x+34} 384 ${x+30} 412Z" fill="rgba(200,230,255,.5)"/><rect x="${x-9}" y="338" width="18" height="16" rx="3" fill="url(#gMetal)"/><line x1="${x}" y1="338" x2="${x}" y2="330" stroke="#555" stroke-width="3"/>`;
+      if(lit)s+=flame(x,330,2.2,t+i);
+      // 紙杯
+      if(burnK<1){const sc=1-burnK*0.5;s+=`<g transform="translate(${x} 236) scale(${sc}) translate(${-x} -236)"><path d="M${x-36} 160 L${x-26} 238 H${x+26} L${x+36} 160Z" fill="${burnK>0?'#6b5a45':'url(#gPaper)'}" stroke="#c4b79c" stroke-width="2"/>
+${w?`<path d="M${x-33} 176 L${x-26} 236 H${x+26} L${x+33} 176Z" fill="url(#gWater)"/>${T>=99?bubbles(x-20,x+20,234,178,t,10,1.4,false):''}${T>=99?smoke(x,160,t,0.35):''}`:''}
+<ellipse cx="${x}" cy="160" rx="36" ry="6" fill="#fffdf6" stroke="#c4b79c" stroke-width="2"/></g>`}
+      if(st.ign&&!w){const k=clamp(1-(t-st.ign-3)/2,0,1);if(k>0)s+=`<g>${flame(x-14,234,2*k,t)}${flame(x+12,230,2.4*k,t+0.5)}${flame(x,214,3*k,t+1)}</g>`+smoke(x,150,t,0.7)}
+      // 溫度計
+      const gx=x-110,gt=150,gb=330,hh=gb-gt,fy=gb-hh*clamp(T/300,0,1),fpy=gb-hh*230/300;
+      s+=`<rect x="${gx-9}" y="${gt-6}" width="18" height="${hh+12}" rx="9" fill="#fff" stroke="#9fb3cc" stroke-width="2"/><rect x="${gx-4}" y="${fy}" width="8" height="${gb-fy}" rx="4" fill="#e0453a"/><circle cx="${gx}" cy="${gb+10}" r="12" fill="#e0453a"/>
+<line x1="${gx-16}" y1="${fpy}" x2="${gx+16}" y2="${fpy}" stroke="#f08a24" stroke-width="3" stroke-dasharray="5 4"/><text x="${gx-20}" y="${fpy+5}" class="lbs" text-anchor="end" style="fill:#c2610c">燃點</text>
+<text x="${gx}" y="${gt-14}" class="lb" text-anchor="middle">${Math.round(T)}°C</text>`;
+      s+=`<text x="${x}" y="472" class="lbw" text-anchor="middle">${w?'裝水的紙杯':'空紙杯'}</text>`;
+    });
+    if(!st.t0&&st.step===1)s+=`<g data-hit="light"><rect x="150" y="320" width="500" height="100" fill="transparent"/>${hintRing(240,380,50,40)}${hintRing(560,380,50,40)}</g><text x="400" y="40" class="lb" text-anchor="middle">點酒精燈，同時開始加熱</text>`;
+    s+=`<text x="400" y="${st.t0?40:66}" class="lbs" text-anchor="middle">紙的燃點大約 230°C（溫度計上的橘色虛線）</text>`;
+    if(st.t0&&!st.end&&t-st.t0>9.5){st.end=1;st.step=2;setTimeout(()=>{say('空紙杯燒起來了，裝水的紙杯水都煮滾了，紙杯卻沒有燒起來！'+predFeedback(st,this.predO,0),'good');renderPanel()},0)}
+    return s;
+  },
+  hit(st,id){if(id==='light')this.light(st)},
+  light(st){if(st.step===0){say('先在右邊預測喔。','bad');return}if(st.t0)return;st.t0=now();say('兩個酒精燈同時點燃。看看兩支溫度計的變化。','');renderPanel()},
+  act(st,a){if(a==='light')this.light(st)},
+  pred(st,v){st.pred=v;if(st.step===0)st.step=1;say('預測好了！點酒精燈開始加熱。','');renderPanel()},
+  quiz:[
+    {q:'裝水的紙杯為什麼沒有燒起來？',o:['水把氧氣擋住了','水吸收了熱，紙杯溫度到不了燃點','紙杯碰到水就不會燒'],a:1,why:'水最多只會到 100°C 左右，熱都被水吸走，紙杯到不了燃點。'},
+    {q:'用水滅火是利用什麼原理？',o:['降低溫度到燃點以下','移除可燃物','增加氧氣'],a:0,why:'水能吸收很多熱，讓溫度降到燃點以下，火就熄滅了。'}
+  ],
+  panel(st){
+    const done=st.step>=2;
+    return predHTML(st,'哪一個紙杯會燒起來？',this.predO)+
+      stepsHTML(['預測哪一個紙杯會燒起來','點燃酒精燈加熱','比較兩個紙杯和溫度'],done?3:st.step)+
+      (st.step===1&&!st.t0?`<div class="row"><button class="btn pri" data-a="act" data-v="light">點燃酒精燈</button></div>`:'')+
+      recHTML(['紙杯','最高溫度','結果'],[['空紙杯',done?'超過 230°C':'',done?'燒起來了':''],['裝水的紙杯',done?'大約 100°C':'',done?'水煮滾，紙杯沒有燒起來':'']])+
+      (done?`<div class="concl">東西要達到<b>燃點</b>才會燃燒。水吸收熱，讓紙杯的溫度停在 100°C 左右，到不了紙的燃點。所以用水降低溫度，可以滅火。</div>`+quizHTML(st,this.quiz):'')+
+      `<div class="note"><b>王老師小提醒：</b>紙杯燒水只能由老師示範。酒精燈要用燈蓋蓋熄，不可以用嘴吹，也不可以拿酒精燈去點另一盞酒精燈。</div>`;
+  }
+};
+
+/* 3-3 滅火大作戰 */
+const FIRES=[
+  {id:'pan',t:'炒菜時，油鍋起火了！',o:['蓋上鍋蓋，再關火','趕快潑水','用扇子搧一搧'],a:0,how:'隔絕氧氣',why:'蓋上鍋蓋，空氣進不來，火就熄滅。關火也讓溫度不再升高。',bad:{1:'千萬不可以潑水！熱油碰到水會噴濺，火會變得更大。',2:'搧風會送進更多空氣，火會更旺。'}},
+  {id:'camp',t:'露營結束，營火要熄滅。',o:['再加幾根木柴','用水把營火澆熄','用扇子搧一搧'],a:1,how:'降低溫度',why:'水吸收熱，溫度降到燃點以下，火就熄滅。',bad:{0:'加木柴是增加可燃物，火會燒更久。',2:'搧風會送進更多氧氣，火會更旺。'}},
+  {id:'forest',t:'森林大火一直往旁邊燒過來。',o:['在旁邊等火自己熄滅','往火裡丟樹枝','砍掉一排樹木，做出防火帶'],a:2,how:'移除可燃物',why:'沒有樹木可以燒，火燒到防火帶就停下來。',bad:{0:'只等待的話，火會一直燒到新的樹。',1:'丟樹枝是增加可燃物，火會更大。'}},
+  {id:'lamp',t:'酒精燈用完了，要把火熄滅。',o:['蓋上燈蓋','用嘴吹熄','拿起來搖一搖'],a:0,how:'隔絕氧氣',why:'蓋上燈蓋，隔絕氧氣，火就熄滅。',bad:{1:'用嘴吹可能讓火焰往燈裡竄，很危險。',2:'搖晃酒精燈，酒精可能灑出來起火。'}},
+  {id:'gas',t:'煮完湯了，要讓瓦斯爐的火熄滅。',o:['用水澆','關掉瓦斯開關','用布蓋住'],a:1,how:'移除可燃物',why:'關掉開關，瓦斯（可燃物）不再送出來，火就熄滅。',bad:{0:'用水澆會讓火熄掉，但瓦斯還在跑出來，非常危險。',2:'用布蓋可能讓布燒起來。'}},
+  {id:'cloth',t:'衣服不小心著火了！',o:['趕快跑去找人','停下來、躺下、翻滾','用手一直拍'],a:1,how:'隔絕氧氣',why:'停、躺、滾，用身體壓住火，隔絕氧氣，同時用雙手遮住臉。',bad:{0:'奔跑會讓更多空氣吹到火上，火會更大。',2:'用手拍會燙傷手，也不容易把火拍熄。'}}
+];
+X.f3={
+  name:'滅火大作戰',
+  reset(){return {order:shuffle(FIRES.map((f,i)=>i)),i:0,res:null,wrong:0,tries:[],score:0,msg:'看看實驗桌上發生了什麼事，在右邊選出正確的滅火方法。',mk:''}},
+  cur(st){return FIRES[st.order[st.i]]},
+  draw(st,t){
+    let s=room();const f=st.i<FIRES.length?this.cur(st):null;if(!f){s+=`<text x="400" y="230" class="lb" text-anchor="middle" style="font-size:30px">滅火大作戰完成！</text>`;return s}
+    const out=st.res==='ok',flare=st.res==='bad'&&t-st.resT<1.2?1.6:1;
+    const k=out?clamp(1-(t-st.resT)/0.8,0,1):1;
+    const F=(x,y,sz,o)=>flame(x,y,sz*k*flare,t+(o||0));
+    if(f.id==='pan'){s+=`<rect x="250" y="340" width="300" height="80" rx="8" fill="#e5e9ef" stroke="#a9b3c0" stroke-width="3"/><rect x="330" y="330" width="140" height="10" rx="3" fill="#333"/><circle cx="300" cy="392" r="12" fill="#6b7480"/><circle cx="500" cy="392" r="12" fill="#6b7480"/>
+<path d="M320 300 Q400 340 480 300 Z" fill="#3b3f46"/><rect x="480" y="296" width="110" height="10" rx="5" fill="#3b3f46"/>${F(380,300,2.6)}${F(420,300,3,1)}${F(400,302,3.6,2)}
+${out?`<path d="M310 300 Q400 230 490 300Z" fill="#9aa4b1" stroke="#6b7480" stroke-width="3"/><circle cx="400" cy="250" r="9" fill="#6b7480"/>`:''}`}
+    if(f.id==='camp'){s+=`<rect x="330" y="400" width="140" height="18" rx="9" fill="url(#gWood)" transform="rotate(12 400 409)"/><rect x="330" y="400" width="140" height="18" rx="9" fill="url(#gWood)" transform="rotate(-12 400 409)"/>${[0,1,2,3,4,5,6].map(i=>`<circle cx="${320+i*27}" cy="${416}" r="10" fill="#9aa3ad"/>`).join('')}${F(380,398,2.4)}${F(420,398,2.2,1)}${F(400,396,3.2,2)}${out?smoke(400,360,t,0.6)+[0,1,2,3,4,5].map(i=>{const p=((t*1.5+i/6)%1);return `<path d="M${350+i*20} ${250+p*130} q4 8 0 12 q-4 -4 0 -12z" fill="#4ba3e8"/>`}).join(''):''}`}
+    if(f.id==='forest'){const tree=(x,burn)=>`<rect x="${x-6}" y="370" width="12" height="50" fill="#7a4a2a"/><path d="M${x} 270 L${x+36} 380 H${x-36}Z" fill="${burn?'#5b4a3a':'#2f9e55'}"/>${burn&&!out?F(x,330,2.2,x):''}`;
+      s+=[120,190,260].map(x=>tree(x,1)).join('')+(out?'':[330].map(x=>tree(x,0)).join(''))+[540,610,680].map(x=>tree(x,0)).join('')+(out?`<rect x="300" y="414" width="200" height="8" fill="#b98a55"/><text x="400" y="400" class="lb" text-anchor="middle">防火帶</text>`:tree(400,0)+tree(470,0))}
+    if(f.id==='lamp'){const x=400;s+=`<path d="M${x-50} 418 Q${x-60} 340 ${x} 330 Q${x+60} 340 ${x+50} 418Z" fill="url(#gGlass)" stroke="#7fadd6" stroke-width="3"/><path d="M${x-44} 416 Q${x-50} 376 ${x} 372 Q${x+50} 376 ${x+44} 416Z" fill="rgba(200,230,255,.5)"/><rect x="${x-12}" y="312" width="24" height="20" rx="3" fill="url(#gMetal)"/>${F(x,304,2.6)}
+${out?`<path d="M${x-22} 334 V290 Q${x-22} 270 ${x} 270 Q${x+22} 270 ${x+22} 290 V334Z" fill="url(#gGlass)" stroke="#7fadd6" stroke-width="3"/>`:`<path d="M${x+90} 418 V380 Q${x+90} 362 ${x+110} 362 Q${x+130} 362 ${x+130} 380 V418Z" fill="url(#gGlass)" stroke="#7fadd6" stroke-width="3"/><text x="${x+110}" y="350" class="lbs" text-anchor="middle">燈蓋</text>`}`}
+    if(f.id==='gas'){s+=`<rect x="220" y="350" width="360" height="70" rx="10" fill="#e5e9ef" stroke="#a9b3c0" stroke-width="3"/><ellipse cx="400" cy="350" rx="70" ry="10" fill="#3b3f46"/>${[...Array(10)].map((_,i)=>{const a=i/10*Math.PI*2;return k>0?flame(400+Math.cos(a)*55,348+Math.sin(a)*7,0.9*k,t+i,'blue'):''}).join('')}
+<circle cx="520" cy="392" r="18" fill="#3b3f46"/><rect x="${out?516:504}" y="${out?374:388}" width="${out?8:32}" height="${out?36:8}" rx="3" fill="#e0453a"/><text x="520" y="440" class="lbs" text-anchor="middle">瓦斯開關</text><path d="M560 380 Q620 360 660 400 V420" stroke="#e5b227" stroke-width="8" fill="none"/>`}
+    if(f.id==='cloth'){if(!out){s+=`<circle cx="400" cy="230" r="34" fill="#ffd9b8" stroke="#d99b72" stroke-width="2"/><rect x="368" y="266" width="64" height="90" rx="20" fill="#4a90e2"/><rect x="376" y="352" width="20" height="66" rx="8" fill="#334"/><rect x="404" y="352" width="20" height="66" rx="8" fill="#334"/><rect x="430" y="276" width="18" height="70" rx="8" fill="#4a90e2" transform="rotate(-20 439 276)"/><rect x="352" y="276" width="18" height="70" rx="8" fill="#4a90e2" transform="rotate(20 361 276)"/>${F(452,330,1.8)}${F(440,320,1.4,1)}`}
+      else s+=`<g transform="rotate(${Math.sin(t*3)*8} 400 390)"><circle cx="300" cy="390" r="30" fill="#ffd9b8" stroke="#d99b72" stroke-width="2"/><rect x="328" y="368" width="150" height="46" rx="20" fill="#4a90e2"/><rect x="470" y="372" width="70" height="18" rx="8" fill="#334"/><rect x="470" y="394" width="70" height="18" rx="8" fill="#334"/></g><text x="400" y="330" class="lb" text-anchor="middle">停、躺、滾</text>`}
+    s+=`<rect x="200" y="22" width="400" height="44" rx="14" fill="#fff" stroke="#c9d6e8"/><text x="400" y="52" class="lb" text-anchor="middle">${f.t}</text>`;
+    if(out)s+=`<g><rect x="250" y="80" width="300" height="40" rx="14" fill="#1f9d55"/><text x="400" y="107" class="lbw" text-anchor="middle">滅火原理：${f.how}</text></g>`;
+    return s;
+  },
+  pick(st,oi){
+    const f=this.cur(st);if(st.res==='ok')return;
+    st.tries.push(oi);
+    if(oi===f.a){st.res='ok';st.resT=now();if(st.tries.length===1)st.score++;say(praise()+' '+f.why,'good')}
+    else{st.res='bad';st.resT=now();st.wrong++;say('再想想，加油！'+(f.bad[oi]||''),'bad')}
+    renderPanel()},
+  next(st){st.i++;st.res=null;st.tries=[];if(st.i>=FIRES.length){st.msg=`六個火災都處理完了！第一次就答對 ${st.score} 題。`;st.mk='good';markDone()}else say('看看下一個狀況，選出正確的滅火方法。','');renderPanel()},
+  act(st,a){if(a.startsWith('pk-'))this.pick(st,+a.slice(3));if(a==='next')this.next(st);if(a==='again'){ST.f3=this.reset();renderPanel()}},
+  panel(st){
+    if(st.i>=FIRES.length)return `<p class="score">第一次就答對：${st.score} / ${FIRES.length} 題</p><div class="concl">滅火就是拿走燃燒三要素中的一個：<b>移除可燃物</b>、<b>隔絕氧氣</b>、<b>降低溫度到燃點以下</b>。</div><div class="row"><button class="btn pri" data-a="act" data-v="again">再挑戰一次，加油！</button></div>`;
+    const f=this.cur(st);
+    return `<p class="score" style="font-size:17px">第 ${st.i+1} 題 / 共 ${FIRES.length} 題</p><div class="q"><p>${f.t}該怎麼做？</p><div class="opts">${f.o.map((o,i)=>`<button data-a="act" data-v="pk-${i}" class="${st.res==='ok'&&i===f.a?'right':st.tries.includes(i)&&i!==f.a?'wrong':''}">${o}</button>`).join('')}</div></div>`+
+      (st.res==='ok'?`<div class="row"><button class="btn pri" data-a="act" data-v="next">${st.i+1<FIRES.length?'下一題':'看成績'}</button></div>`:'')+
+      `<h3>三種滅火方法</h3><div class="uses"><div><b>移除可燃物</b>關瓦斯、做防火帶</div><div><b>隔絕氧氣</b>蓋鍋蓋、蓋燈蓋、滅火毯</div><div><b>降低溫度</b>用水澆熄</div><div><b>電器起火</b>先關電源，不可以潑水</div></div>`;
+  }
+};
+
+/* 3-4 火場求生闖關 */
+const BANK=[
+  {q:'空氣中含量最多的氣體是什麼？',o:['氮氣','氧氣','二氧化碳'],a:0},
+  {q:'燃燒需要哪三個條件？',o:['可燃物、助燃物（氧氣）、溫度達到燃點','可燃物、水、風','氧氣、氮氣、二氧化碳'],a:0},
+  {q:'雙氧水加金針菇，會產生什麼氣體？',o:['氧氣','二氧化碳','氮氣'],a:0},
+  {q:'收集好的氧氣，為什麼要馬上蓋上玻璃片？',o:['氧氣只比空氣重一點，不蓋會慢慢跑掉','玻璃片會產生氧氣','怕氧氣變顏色'],a:0},
+  {q:'有火星的線香放進氧氣裡，會怎樣？',o:['燒得更旺，冒出火焰','馬上熄滅','沒有變化'],a:0},
+  {q:'下列哪一項是氧氣的特性？',o:['能幫助燃燒','會讓澄清石灰水變混濁','有刺鼻的味道'],a:0},
+  {q:'醋加小蘇打，會產生什麼氣體？',o:['二氧化碳','氧氣','氮氣'],a:0},
+  {q:'哪一種氣體會讓澄清石灰水變混濁？',o:['二氧化碳','氧氣','氮氣'],a:0},
+  {q:'把二氧化碳倒進階梯蠟燭，哪一根先熄滅？',o:['最低的','最高的','三根同時'],a:0},
+  {q:'二氧化碳可以用來滅火，是因為？',o:['不助燃、不燃燒，又比空氣重','它很冰','它會變成水'],a:0},
+  {q:'油鍋起火時，應該怎麼做？',o:['蓋上鍋蓋，再關火','趕快潑水','用扇子搧'],a:0},
+  {q:'用水把營火澆熄，是利用哪一種滅火原理？',o:['降低溫度到燃點以下','移除可燃物','隔絕氧氣'],a:0},
+  {q:'森林大火時砍出防火帶，是利用哪一種滅火原理？',o:['移除可燃物','隔絕氧氣','降低溫度'],a:0},
+  {q:'蓋上酒精燈的燈蓋讓火熄滅，是利用哪一種滅火原理？',o:['隔絕氧氣','移除可燃物','降低溫度'],a:0},
+  {q:'紙杯裝水加熱卻沒有燒起來，是因為？',o:['水吸熱，紙杯溫度到不了燃點','水把氧氣擋住','紙杯變成鐵'],a:0},
+  {q:'火場裡，房門外濃煙很大時，應該怎麼做？',o:['關上房門，到窗邊或陽台求救','開門衝出去','躲進浴室'],a:0},
+  {q:'使用滅火器的口訣是什麼？',o:['拉、瞄、壓、掃','推、拉、放、跑','開、關、開、關'],a:0},
+  {q:'衣服著火時，應該怎麼做？',o:['停下來、躺下、翻滾','趕快跑','用手一直拍'],a:0},
+  {q:'發生火災時要撥打哪一支電話？',o:['119','110','165'],a:0},
+  {q:'大瓶子裡的蠟燭比小瓶子燒得久，是因為？',o:['大瓶子裡的空氣（氧氣）比較多','大瓶子比較冷','大瓶子比較重'],a:0}
+];
+X.f4={
+  name:'火場求生與闖關',
+  reset(){return {mode:'info',msg:'先看實驗桌上的火場求生重點，再按「開始闖關」。闖關會從三節課的內容隨機出 8 題。',mk:''}},
+  draw(st,t){
+    let s=room();
+    // 房間剖面
+    s+=`<rect x="80" y="60" width="640" height="360" fill="#fffdf7" stroke="#9fb3cc" stroke-width="4"/>`;
+    const sh=120+Math.sin(t*0.8)*8;
+    s+=`<rect x="84" y="64" width="632" height="${sh}" fill="url(#gSmoke)"/>`;
+    for(let i=0;i<7;i++){const p=((t*0.12+i/7)%1);s+=`<circle cx="${120+((i*97+t*30)%560)}" cy="${80+sh*0.6}" r="${30+20*Math.sin(p*6)}" fill="#6b7280" opacity=".25"/>`}
+    s+=`<text x="400" y="104" class="lbw" text-anchor="middle">濃煙往上飄，越高越多</text>`;
+    // 門、窗
+    s+=`<rect x="600" y="230" width="90" height="190" fill="#c58b52" stroke="#8a5a2a" stroke-width="3"/><circle cx="672" cy="330" r="6" fill="#f2b705"/><text x="645" y="222" class="lb" text-anchor="middle">小火快逃</text>`;
+    s+=`<rect x="110" y="210" width="110" height="90" fill="#dff3ff" stroke="#7fadd6" stroke-width="4"/><line x1="165" y1="210" x2="165" y2="300" stroke="#7fadd6" stroke-width="3"/><text x="165" y="322" class="lbs" text-anchor="middle">濃煙關門，到窗邊求救</text>`;
+    // 爬行小孩
+    const cx=300+((t*40)%220);
+    s+=`<g><circle cx="${cx+40}" cy="378" r="16" fill="#ffd9b8" stroke="#d99b72" stroke-width="2"/><rect x="${cx-24}" y="376" width="60" height="22" rx="10" fill="#4a90e2"/><rect x="${cx+20}" y="394" width="10" height="24" rx="4" fill="#4a90e2"/><rect x="${cx-20}" y="394" width="10" height="24" rx="4" fill="#334"/><path d="M${cx+54} 390 h40" stroke="#1f9d55" stroke-width="5" stroke-linecap="round" marker-end=""/><path d="M${cx+94} 390 l-10 -8 v16z" fill="#1f9d55"/></g>`;
+    s+=`<text x="400" y="360" class="lb" text-anchor="middle">低姿勢，往出口移動</text>`;
+    s+=`<g><rect x="260" y="230" width="190" height="44" rx="14" fill="#e0453a"/><text x="355" y="259" class="lbw" text-anchor="middle">撥打 119</text></g>`;
+    s+=`<g><rect x="460" y="230" width="120" height="44" rx="14" fill="#1d3b8f"/><text x="520" y="259" class="lbw" text-anchor="middle">不搭電梯</text></g>`;
+    return s;
+  },
+  start(st){st.mode='quiz';st.qs=shuffle(BANK).slice(0,8).map(q=>{const idx=shuffle(q.o.map((_,i)=>i));return {q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a)}});st.i=0;st.wrong=0;st.first=0;st.tries=[];st.ok=false;st.t0=now();say('第 1 題開始，加油！','');renderPanel()},
+  pick(st,oi){const q=st.qs[st.i];if(st.ok)return;st.tries.push(oi);if(oi===q.a){st.ok=true;if(st.tries.length===1)st.first++;say(praise(),'good')}else{st.wrong++;say('再想想，加油！','bad')}renderPanel()},
+  next(st){st.i++;st.tries=[];st.ok=false;if(st.i>=st.qs.length){st.mode='end';st.sec=Math.round(now()-st.t0);const b=+(store('air-best')||0);if(st.first>b)store('air-best',String(st.first));st.msg=st.first===8?'八題全對，你好棒！':`闖關完成！答對 ${st.first} 題，再挑戰一次，加油！`;st.mk='good';markDone()}else say('第 '+(st.i+1)+' 題','');renderPanel()},
+  act(st,a){if(a==='start'||a==='again')this.start(st);if(a.startsWith('pk-'))this.pick(st,+a.slice(3));if(a==='next')this.next(st)},
+  panel(st){
+    const tips=`<h3>火場求生重點</h3><ul style="margin:0;padding-left:1.2em"><li><b>小火快逃</b>：火還小、煙還不多時，馬上往外逃。</li><li><b>濃煙關門</b>：門外濃煙很多時，關上房門，用濕毛巾塞住門縫，到窗邊或陽台求救。</li><li><b>低姿勢</b>：濃煙往上飄，靠近地面的空氣比較乾淨。</li><li>不搭電梯，不躲在浴室或衣櫃。</li><li>逃出後撥打 <b>119</b>，不再回去拿東西。</li><li>滅火器口訣：<b>拉、瞄、壓、掃</b>（拉插銷、瞄準火源底部、壓握把、左右掃）。</li></ul>`;
+    if(st.mode==='info')return tips+`<div class="row"><button class="btn pri" data-a="act" data-v="start">開始闖關（8 題）</button></div>`;
+    if(st.mode==='end'){const best=store('air-best');return `<p class="score">答對 ${st.first} / 8 題</p><p>用了 ${st.sec} 秒，答錯 ${st.wrong} 次。${best?`最佳紀錄：${best} 題。`:''}</p><div class="row"><button class="btn pri" data-a="act" data-v="again">再挑戰一次，加油！</button></div>`+tips}
+    const q=st.qs[st.i];
+    return `<p class="score" style="font-size:17px">第 ${st.i+1} 題 / 共 8 題</p><div class="q"><p>${q.q}</p><div class="opts">${q.o.map((o,i)=>`<button data-a="act" data-v="pk-${i}" class="${st.ok&&i===q.a?'right':st.tries.includes(i)&&i!==q.a?'wrong':''}">${o}</button>`).join('')}</div>${st.ok?`<div class="fb good">${st.msg}</div>`:st.tries.length?`<div class="fb bad">再想想，加油！</div>`:''}</div>`+(st.ok?`<div class="row"><button class="btn pri" data-a="act" data-v="next">${st.i<7?'下一題':'看成績'}</button></div>`:'');
+  }
+};
+
+/* ---------- 狀態與畫面 ---------- */
+const ST={};let tab='intro',ex='o1';
+const DONE=new Set(JSON.parse(store('air-done')||'[]'));
+function markDone(){DONE.add(ex);store('air-done',JSON.stringify([...DONE]))}
+function st(){if(!ST[ex])ST[ex]=X[ex].reset();return ST[ex]}
+function say(m,k){const s=st();s.msg=m;s.mk=k||'';const el=$('#msg');if(el){el.innerHTML=m;el.className='msg '+(k||'')}}
+function renderPanel(){
+  if(tab==='intro')return;
+  const s=st(),x=X[ex],keep=side.scrollTop;
+  renderExbar();
+  side.innerHTML=`<h2>${x.name}</h2><div class="msg ${s.mk||''}" id="msg">${s.msg||''}</div>${x.panel(s)}<div class="row"><button class="btn" data-a="reset">重新做一次</button></div>`;
+  side.scrollTop=keep;
+}
+function renderExbar(){
+  const eb=$('#exbar');
+  if(tab==='intro'){eb.classList.remove('on');eb.innerHTML='';setHH();return}
+  const nm={l1:'第一節',l2:'第二節',l3:'第三節'}[tab];
+  eb.innerHTML=LESSON[tab].map((k,i)=>`<button data-v="${k}" aria-pressed="${k===ex}"><span class="n">${i+1}</span>${SHORT[k]}${DONE.has(k)?' <span class="ck">✓</span>':''}</button>`).join('');
+  eb.classList.add('on');setHH();
+}
+$('#exbar').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)setEx(b.dataset.v)});
+function setTab(t){
+  tab=t;store('air-tab',t);
+  document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+  $('#p-intro').classList.toggle('on',t==='intro');$('#p-lab').classList.toggle('on',t!=='intro');
+  if(t!=='intro'){const saved=store('air-ex-'+t);ex=LESSON[t].includes(saved)?saved:LESSON[t][0];side.scrollTop=0;renderPanel()}else renderExbar();
+  stopTTS();setHH();
+}
+function setEx(k){ex=k;store('air-ex-'+tab,k);side.scrollTop=0;resetZoom();renderPanel()}
+document.querySelectorAll('.tabs [data-tab]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
+document.querySelector('[data-go]').addEventListener('click',()=>setTab('l1'));
+side.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;
+  const a=b.dataset.a,v=b.dataset.v,s=st(),x=X[ex];
+  if(a==='sub')return setEx(v);
+  if(a==='reset'){ST[ex]=x.reset();renderPanel();return}
+  if(a==='pred'&&x.pred){if(s.predLock)return;x.pred(s,+v);return}
+  if(a==='tool'&&x.tool){x.tool(s,v);return}
+  if(a==='act'&&x.act){x.act(s,v);return}
+  if(a==='q'){const [qi,oi]=v.split(':').map(Number);quizAnswer(s,x.quiz,qi,oi);renderPanel();return}
+});
+// 鎖住已開始實驗的預測（避免看到結果後改答案）
+['o1','o2','c1','c3','f2'].forEach(k=>{const p=X[k].pred;X[k].pred=function(s,v){if(s.pred!=null&&((k==='o1'&&s.cov)||(k==='o2'&&s.step>1)||(k==='c1'&&s.limeA)||(k==='c3'&&s.pourT)||(k==='f2'&&s.t0))){say('實驗已經開始了，預測不能再改喔。按「重新做一次」可以重來。','bad');return}p.call(this,s,v)}});
+X.o3.pred=(function(p){return function(s,v){if(s.oxy){say('已經做完了，預測不能再改喔。','bad');return}p.call(this,s,v)}})(X.o3.pred);
+X.c2.pred=(function(p){return function(s,v){if(s.step>1){say('實驗已經開始了，預測不能再改喔。','bad');return}p.call(this,s,v)}})(X.c2.pred);
+
+/* ---------- 實驗桌點擊與雙指縮放 ---------- */
+let Z={k:1,cx:400,cy:250};const ptrs=new Map();let pinch=null;
+function applyZoom(){const w=800/Z.k,h=500/Z.k;Z.cx=clamp(Z.cx,w/2,800-w/2);Z.cy=clamp(Z.cy,h/2,500-h/2);sv.setAttribute('viewBox',`${(Z.cx-w/2).toFixed(1)} ${(Z.cy-h/2).toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`)}
+function resetZoom(){Z={k:1,cx:400,cy:250};applyZoom()}
+document.querySelector('.zoombar').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;if(b.dataset.z==='in')Z.k=clamp(Z.k*1.3,1,3);if(b.dataset.z==='out')Z.k=clamp(Z.k/1.3,1,3);if(b.dataset.z==='reset')Z={k:1,cx:400,cy:250};applyZoom()});
+function svgPt(e){const r=sv.getBoundingClientRect();const vb=sv.viewBox.baseVal;const sc=Math.min(r.width/vb.width,r.height/vb.height);const ox=(r.width-vb.width*sc)/2,oy=(r.height-vb.height*sc)/2;return {x:vb.x+(e.clientX-r.left-ox)/sc,y:vb.y+(e.clientY-r.top-oy)/sc}}
+sv.addEventListener('pointerdown',e=>{
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),k:Z.k,mx:(a.x+b.x)/2,my:(a.y+b.y)/2,cx:Z.cx,cy:Z.cy};return}
+  if(ptrs.size>2)return;
+  const h=e.target.closest('[data-hit]');
+  if(h&&tab!=='intro'){const x=X[ex];if(x.hit){x.hit(st(),h.dataset.hit)}}
+});
+sv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);Z.k=clamp(pinch.k*d/pinch.d,1,3);const r=sv.getBoundingClientRect();const per=800/Z.k/r.width;Z.cx=pinch.cx-((a.x+b.x)/2-pinch.mx)*per;Z.cy=pinch.cy-((a.y+b.y)/2-pinch.my)*per;applyZoom()}});
+['pointerup','pointercancel','pointerleave'].forEach(n=>sv.addEventListener(n,e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null}));
+['gesturestart','gesturechange'].forEach(n=>sv.addEventListener(n,e=>e.preventDefault()));
+
+/* ---------- 動畫 ---------- */
+let lastDraw=0;
+function loop(ts){
+  requestAnimationFrame(loop);
+  if(tab==='intro'||document.hidden)return;
+  if(ts-lastDraw<33)return;lastDraw=ts;
+  const t=now(),x=X[ex],s=st();
+  if(x.tick)x.tick(s,t);
+  scene.innerHTML=x.draw(s,t);
+}
+requestAnimationFrame(loop);
+
+/* ---------- 朗讀（iOS 可用） ---------- */
+let speaking=false;
+function pickVoice(){const vs=speechSynthesis.getVoices()||[];return vs.find(v=>/zh[-_]TW/i.test(v.lang))||vs.find(v=>/zh/i.test(v.lang)&&/Taiwan|台灣|Mei-Jia|美佳/i.test(v.name))||vs.find(v=>/^zh/i.test(v.lang))||null}
+function stopTTS(){try{if(window.speechSynthesis&&(speechSynthesis.speaking||speechSynthesis.pending))speechSynthesis.cancel()}catch(e){}speaking=false;$('#tts').classList.remove('on')}
+function speak(text){
+  const sy=window.speechSynthesis;if(!sy){say('這台裝置不支援朗讀。','bad');return}
+  if(speaking||sy.speaking||sy.pending){stopTTS();return}
+  const parts=(text.replace(/\s+/g,' ').match(/[^。！？!?；]+[。！？!?；]?/g)||[]).map(x=>x.trim()).filter(Boolean);
+  if(!parts.length)return;
+  const v=pickVoice();window.__utt=[];
+  parts.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang=v?v.lang:'zh-TW';if(v)u.voice=v;u.rate=0.95;if(i===parts.length-1){u.onend=()=>{speaking=false;$('#tts').classList.remove('on')}}u.onerror=()=>{speaking=false;$('#tts').classList.remove('on')};window.__utt.push(u);sy.speak(u)});
+  speaking=true;$('#tts').classList.add('on');try{sy.resume()}catch(e){}
+}
+function plain(h){const d=document.createElement('div');d.innerHTML=h;return d.textContent}
+$('#tts').addEventListener('click',()=>{
+  let txt;
+  if(tab==='intro')txt=plain($('#p-intro .grid').innerHTML.replace(/<\/(li|p|h2|div|span)>/g,'。'));
+  else{const s=st(),x=X[ex];const now=side.querySelector('.steps li.now');txt=x.name+'。'+plain(s.msg||'')+(now?'。現在的步驟：'+now.textContent.replace(/^\d+/,''):'')}
+  speak(txt.replace(/。+/g,'。'));
+});
+if(window.speechSynthesis&&speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=()=>{};
+
+/* ---------- 版面 ---------- */
+function setHH(){document.documentElement.style.setProperty('--hh',$('#hd').offsetHeight+'px')}
+window.addEventListener('resize',setHH);window.addEventListener('orientationchange',()=>setTimeout(setHH,300));if(document.fonts&&document.fonts.ready)document.fonts.ready.then(setHH);
+setHH();
+setTab(['intro','l1','l2','l3'].includes(store('air-tab'))?store('air-tab'):'intro');
+window.__air={X,ST,setTab,setEx,st,now};
+</script>
+</body>
+</html>
